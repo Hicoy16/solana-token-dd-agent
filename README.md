@@ -18,6 +18,18 @@ due-diligence report in seconds:
   reserves vs market cap (the exit-slippage reality check) and pool-level
   24h volume; its token endpoint also backs up the market section if the
   main API is unreachable, so the report stays CoinGecko-sourced end to end.
+- **Analyst onchain layer (with the hackathon Analyst key):** three more
+  CoinGecko endpoints on the Pro host —
+  `/onchain/networks/solana/tokens/{mint}` (DEX price, total reserve,
+  coin-id resolution for bare mints),
+  `/onchain/networks/solana/tokens/{mint}/pools` (pool reserves plus
+  **24h buy/sell counts and unique traders**, feeding a buy/sell-pressure
+  read in the movement explainer), and
+  `/onchain/networks/solana/tokens/{mint}/top_holders` (ranked holders
+  with % of supply, USD value, and labels — cross-checks the RPC
+  concentration read and fills it when RPC largest-accounts fails).
+  Without a key, every one of these degrades gracefully to the public
+  tier + GeckoTerminal path.
 - **On-chain facts (Solana RPC):** mint authority (renounced?), freeze
   authority, supply/decimals, Token-2022 detection, top-10/top-1 holder
   concentration, approximate token age.
@@ -84,17 +96,24 @@ python3 tests/test_agent.py
 
 ## CoinGecko API key (optional, recommended)
 
-The public tier works keyless for every endpoint used here. For the
-hackathon Analyst key (or a free Demo key), copy the example env file:
+The public tier works keyless for the core endpoints. For the hackathon
+Analyst key (or a free Demo key), copy the example env file:
 
 ```bash
 cp .env.example .env   # then set COINGECKO_API_KEY=...
 ```
 
-The client sends `x-cg-demo-api-key` by default, or `x-cg-pro-api-key`
-against the Pro host when `COINGECKO_PRO=1`. A 90-second file cache +
-backoff on 429/5xx + a circuit breaker keep rate limits and flaky networks
-from killing a run; stale cache is served rather than failing.
+Key resolution: `COINGECKO_API_KEY` env first, then
+`~/.coingecko/credentials` (path overridable via
+`COINGECKO_API_KEY_FILE`). The key is read at runtime only and never
+written to the repo — `.env.example` ships keyless. With a key present
+the client defaults to the Analyst/Pro host (`pro-api.coingecko.com` +
+`x-cg-pro-api-key`), unlocking the onchain endpoints above; set
+`COINGECKO_PRO=0` for a Demo key (public host + `x-cg-demo-api-key`).
+The report's `sources` block records the active plan and key origin
+(never the key). A 90-second file cache + backoff on 429/5xx + a
+circuit breaker keep rate limits and flaky networks from killing a run;
+stale cache is served rather than failing.
 
 ## Architecture
 
@@ -103,8 +122,10 @@ query (mint | symbol)
         │
         ├─ CoinGecko  /coins/{id} · /coins/solana/contract/{mint}
         │             /search · /search/trending        → market story
+        ├─ CoinGecko Analyst (key) /onchain/networks/solana/tokens/{mint}
+        │             /pools · /top_holders   → DEX flow + labeled holders
         ├─ GeckoTerminal /networks/solana/tokens/{mint}/pools
-        │                                                  → DEX liquidity
+        │                                                  → DEX liquidity (keyless fallback)
         └─ Solana RPC getAccountInfo (SPL mint parse) · getTokenSupply
                       getTokenLargestAccounts · getSignaturesForAddress
                                                            → on-chain facts
@@ -137,9 +158,13 @@ authority, 85% concentration, 0.2-day age, $1k liquidity, Token-2022 —
 strictly lowers the score, by exactly its published weight). Weights:
 mint-not-found −60 · mint authority −25 · freeze −20 · extreme
 concentration −25 · high −15 · moderate −7 · single-wallet ≥25% −10 ·
-brand-new −15 · thin liquidity −15/−7 · no market cap −8 · data gap
-−10/source · abnormal turnover −6 · Token-2022 −5 · no dev activity −3 ·
-unpinned symbol −3. Full table: `samples/eval.txt`.
+holder data unverified −7 · brand-new −15 (only on a complete signature
+history — a capped-pagination lower bound never reads as "new"; the
+CoinGecko ATH date floors the age for busy tokens) · thin liquidity
+−15/−7 (ratio vs market cap, or absolute depth when unlisted) · no
+market cap −8 · data gap −10/source · abnormal turnover −6 ·
+Token-2022 −5 · no dev activity −3 · unpinned symbol −3. Full table:
+`samples/eval.txt`.
 
 ### Design decisions judges may care about
 
@@ -166,7 +191,9 @@ VERDICT: EXTREME RISK — classic rug/scam structure; avoid unless you can verif
   [HIGH] Thin liquidity vs market cap (1.1%) (-15)
 ```
 
-Full samples: `samples/` (established BONK, mid-cap JUP, sketchy/new).
+Full samples: `samples/` — `live-bonk.*`, `live-jup.*`, and
+`live-sketchy.*` are real Analyst-key runs captured 9 Dec 2026
+(terminal + JSON + HTML); the rest are offline-fixture captures.
 
 ## Screenshots
 

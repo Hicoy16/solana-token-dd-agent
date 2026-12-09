@@ -37,6 +37,9 @@ def render_text(r):
     L.append(f"  Price: {_fmt_usd(m.get('price_usd'))}   24h: {_pct(m.get('change_24h_pct'))}   7d: {_pct(m.get('change_7d_pct'))}   30d: {_pct(m.get('change_30d_pct'))}")
     L.append(f"  Market cap: {_fmt_usd(m.get('market_cap_usd'))} (rank #{m.get('rank') or 'n/a'})   24h volume: {_fmt_usd(m.get('volume_24h_usd'))}")
     L.append(f"  Liquidity (visible DEX): {_fmt_usd(m.get('liquidity_usd'))}   FDV: {_fmt_usd(m.get('fdv_usd'))}")
+    if m.get("dex_buys_24h") is not None:
+        L.append(f"  DEX flow 24h (CoinGecko Analyst pools): {m.get('dex_buys_24h'):,} buys / {m.get('dex_sells_24h'):,} sells"
+                 f" · {m.get('dex_unique_traders_24h') or 'n/a'} unique traders · {m.get('dex_pool_count') or 'n/a'} pools")
     L.append(f"  Categories: {', '.join(m.get('categories') or []) or 'n/a'}   Trending: {'YES' if m.get('trending') else 'no'}")
     L.append("\n-- Why did it move? --")
     for b in r["movement_explanation"]:
@@ -52,6 +55,12 @@ def render_text(r):
     if c.get("mint") and not c.get("unreachable"):
         L.append(f"  Supply: {c.get('supply_ui')} (decimals {c.get('decimals')})   Token-2022: {'yes' if c.get('is_token_2022') else 'no'}")
         L.append(f"  Top-10 holders: {c.get('top10_share_pct', 'n/a')}% of supply   Top-1: {c.get('top1_share_pct', 'n/a')}%")
+        if c.get("cg_top_holders"):
+            top = c["cg_top_holders"][:3]
+            desc = "; ".join(f"#{h.get('rank')} {h.get('percentage')}%"
+                             + (f" [{h['label']}]" if h.get("label") else "")
+                             for h in top)
+            L.append(f"  CoinGecko Analyst top holders: {desc} · {c.get('cg_labeled_top10', 0)}/10 labeled")
         L.append(f"  Token age (approx): {c.get('age_days_approx', 'n/a')} days")
     L.append("\n-- Red flags --")
     if risk["red_flags"]:

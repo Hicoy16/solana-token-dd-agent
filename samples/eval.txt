@@ -9,7 +9,7 @@
   freeze authority on    93 -> 73  (delta -20)
   top10 -> 85%           93 -> 65  (delta -28)
   age -> 0.2d            93 -> 78  (delta -15)
-  liquidity -> $1k       93 -> 78  (delta -15)
+  liquidity -> $1k       93 -> 86  (delta -7)
   token-2022             93 -> 88  (delta -5)
 
 All calibration checks passed.

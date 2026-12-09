@@ -116,10 +116,16 @@ class SolanaRPC:
                 break
         if oldest and oldest.get("blockTime"):
             age_days = (time.time() - oldest["blockTime"]) / 86400
+            # Complete only if pagination reached the first signature
+            # (a short final page). Otherwise age is a lower bound and
+            # must never be read as "brand-new" for busy tokens.
+            complete = len(res) < 1000 if res else False
             return {"first_seen_block_time": oldest["blockTime"],
                     "age_days_approx": round(age_days, 1),
-                    "note": "lower bound: oldest signature found in capped pagination"}
-        return {"age_days_approx": None}
+                    "age_complete": complete,
+                    "note": ("full signature history paginated" if complete else
+                             "lower bound: oldest signature found in capped pagination")}
+        return {"age_days_approx": None, "age_complete": False}
 
 def parse_mint(raw: bytes) -> dict:
     """Parse the 82-byte SPL Mint layout (also the base of Token-2022 mints)."""

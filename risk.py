@@ -72,14 +72,24 @@ def assess(market: dict, chain: dict) -> dict:
     if t1 is not None and t1 >= 25:
         flag("high", f"Single wallet holds {t1}%",
              "One account above 25% can move or kill the market alone (unless it is a known pool/exchange wallet).", 10)
+    if chain.get("exists") and t10 is None:
+        flag("medium", "Holder concentration unverified",
+             "Neither Solana RPC largest-accounts nor CoinGecko Analyst top-holders returned a holder breakdown for this mint yet (common in a token's first minutes). Concentration — a core rug signal — is unknown, not clean.", 7)
+    labeled = chain.get("cg_labeled_top10")
+    if labeled:
+        good("Top holders partly identified (CoinGecko Analyst)",
+             f"{labeled} of the top-10 holders carry CoinGecko labels (known wallets/pools), "
+             "so concentration can be attributed instead of guessed. Unlabeled top holders still warrant a manual check.")
 
     # --- Age ---
+    # age_complete=False means capped pagination: age is only a lower
+    # bound, so a small value must never be read as "brand-new".
     age = chain.get("age_days_approx")
     if age is not None:
-        if age < 1:
+        if age < 1 and chain.get("age_complete", True):
             flag("high", f"Brand-new token (~{age} days old)",
                  "Less than a day of history: no track record, highest rug/scam base rate.", 15)
-        elif age < 7:
+        elif age < 7 and chain.get("age_complete", True):
             flag("medium", f"Very new token (~{age} days old)",
                  "Under a week old — treat all other signals as provisional.", 8)
         elif age > 180:
@@ -94,6 +104,15 @@ def assess(market: dict, chain: dict) -> dict:
     elif mc is None:
         flag("medium", "No CoinGecko market cap",
              "CoinGecko has no reliable market-cap figure — the token may be unlisted, illiquid, or too new to price.", 8)
+    if liq is not None and not mc:
+        # No market cap to ratio against (unlisted/new): judge the
+        # absolute exit depth instead.
+        if liq < 5000:
+            flag("high", f"Extremely thin DEX liquidity ({_fmt_usd(liq)})",
+                 "Under $5K of visible DEX liquidity: even a small sell can crater the price, and the pool can be pulled with minimal capital.", 15)
+        elif liq < 25000:
+            flag("medium", f"Thin DEX liquidity ({_fmt_usd(liq)})",
+                 "Under $25K of visible DEX liquidity with no CoinGecko market cap — exit slippage risk is severe.", 7)
     if liq is not None and mc:
         ratio = liq / mc
         cex_major = (market.get("rank") or 10 ** 9) <= 200
@@ -171,8 +190,17 @@ def explain_movement(market: dict) -> list:
     dex_vol = market.get("dex_volume_24h_usd")
     if dex_vol and vol:
         share = min(100 * dex_vol / vol, 100)
-        out.append(f"DEX pools account for ~{share:.0f}% of reported 24h volume (GeckoTerminal pool volume vs CoinGecko total) — "
+        out.append(f"DEX pools account for ~{share:.0f}% of reported 24h volume (onchain pool volume vs CoinGecko total) — "
                    + ("flow is mostly on-chain/retail-driven." if share > 50 else "most flow is on centralized exchanges."))
+    buys, sells = market.get("dex_buys_24h"), market.get("dex_sells_24h")
+    if buys is not None and sells is not None and (buys + sells) > 0:
+        ratio = buys / max(sells, 1)
+        traders = market.get("dex_unique_traders_24h")
+        out.append(f"On-chain flow (CoinGecko Analyst pools): {buys:,} buys vs {sells:,} sells in 24h "
+                   f"(buy/sell ratio {ratio:.2f}" + (f", {traders:,} unique traders" if traders else "") + ") — "
+                   + ("buyers are pressing; momentum is demand-led." if ratio >= 1.2 else
+                      "sellers are pressing; distribution is outweighing demand." if ratio <= 0.83 else
+                      "flow is roughly two-sided, no clear pressure."))
     if market.get("trending"):
         out.append("The token is on CoinGecko's trending list — retail attention/search interest is elevated, which often coincides with local tops.")
     if market.get("ath_change_pct") is not None:

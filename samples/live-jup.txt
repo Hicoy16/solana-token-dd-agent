@@ -3,46 +3,54 @@
   Mint: JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
 ================================================================
 
-TRUST SCORE: 79/100
+TRUST SCORE: 78/100
 VERDICT: MODERATE RISK — usable with eyes open; named flags below matter
 
-AGENT SUMMARY: Jupiter scores 79/100 — moderate risk. The biggest concern is: thin liquidity vs market cap (0.5%). This is due-diligence information, not a buy or sell recommendation.
+AGENT SUMMARY: Jupiter scores 78/100 — moderate risk. It moved +1.5% in 24h; DEX pools account for ~6% of reported 24h volume (onchain pool volume vs CoinGecko total) — most flow is on centralized exchanges. The biggest concern is: high holder concentration (top 10 hold 64.7%). This is due-diligence information, not a buy or sell recommendation.
 
 -- Market (CoinGecko) --
-  Price: $0.20   24h: n/a   7d: n/a   30d: n/a
-  Market cap: $653.85M (rank #n/a)   24h volume: $2.27M
-  Liquidity (visible DEX): $3.02M   FDV: $1.35B
-  Categories: n/a   Trending: no
+  Price: $0.20   24h: +1.47%   7d: -15.55%   30d: -14.79%
+  Market cap: $676.25M (rank #81)   24h volume: $33.59M
+  Liquidity (visible DEX): $3.12M   FDV: $1.40B
+  DEX flow 24h (CoinGecko Analyst pools): 16,186 buys / 15,872 sells · 6932 unique traders · 20 pools
+  Categories: Decentralized Exchange (DEX), Exchange-based Tokens, Decentralized Finance (DeFi), Perpetuals, Solana Ecosystem, Launchpad, GMCI DeFi Index, Dex Aggregator, GMCI Index, Made in USA, Unichain Ecosystem   Trending: no
 
 -- Why did it move? --
-  - DEX pools account for ~87% of reported 24h volume (GeckoTerminal pool volume vs CoinGecko total) — flow is mostly on-chain/retail-driven.
+  - Price is up 1.5% in 24h (1h: +3.4%, 7d: -15.5%).
+  - DEX pools account for ~6% of reported 24h volume (onchain pool volume vs CoinGecko total) — most flow is on centralized exchanges.
+  - On-chain flow (CoinGecko Analyst pools): 16,186 buys vs 15,872 sells in 24h (buy/sell ratio 1.02, 6,932 unique traders) — flow is roughly two-sided, no clear pressure.
+  - Price sits 90% below its all-time high (2024-01-31).
 
 -- On-chain (Solana RPC) --
   Mint authority: RENOUNCED
   Freeze authority: none
-  Supply: 6861485377.335128 (decimals 6)   Token-2022: no
-  Top-10 holders: n/a% of supply   Top-1: n/a%
-  Token age (approx): None days
+  Supply: 6861485377.257155 (decimals 6)   Token-2022: no
+  Top-10 holders: 64.7% of supply   Top-1: 24.78%
+  CoinGecko Analyst top holders: #1 24.776%; #2 24.5238%; #3 2.93% · 0/10 labeled
+  Token age (approx): 1043.3 days
 
 -- Red flags --
-  [HIGH] Thin liquidity vs market cap (0.5%) (-15)
-      Only $3.02M of visible liquidity backs a $653.85M market cap — small sells can crater the price.
-  [MEDIUM] Very low trading activity (-6)
-      24h volume is only 0.35% of market cap — price discovery is weak and quotes may be stale.
+  [HIGH] High holder concentration (top 10 hold 64.7%) (-15)
+      Top-10 wallets control a majority of supply; coordinated or single-wallet dumps are a real risk.
+  [MEDIUM] DEX-visible liquidity is thin vs market cap (0.5%) (-7)
+      Only $3.12M sits in visible DEX pools against a $676.25M market cap, but this is a top-200 token whose depth mostly lives on centralized exchanges (not counted here). On-chain exits may still slip; CEX exits are the deeper route.
 
 -- Positives --
   + Mint authority renounced — Supply cannot be inflated by the creator.
   + No freeze authority — Holders cannot be frozen out of selling by an authority.
+  + Established on-chain history — Mint has existed for ~1043.3 days.
+  + Top-200 market-cap rank — CoinGecko rank #81 implies broad exchange coverage and scrutiny.
 
 -- Agent trace (tool decisions) --
   1. resolve_identity: symbol 'jup' is in the pinned canonical map (spoof-safe) -> coingecko_id=jupiter-exchange-solana, mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
-  2. fetch_market: CoinGecko main API returned no price (unreachable or unlisted); falling back to GeckoTerminal onchain market data (CoinGecko product) -> source=error, error=CoinGecko unreachable this run (circuit breaker)
-  3. fetch_market_dex: GeckoTerminal token endpoint answered -> price=$0.1969794715, fdv=$1351571763.2293
-  4. fetch_liquidity: summed GeckoTerminal pool reserves for the mint -> liquidity=$3020259.64, top_pools=5
-  5. fetch_onchain: parsed SPL mint account -> mint_auth_renounced=True, freeze=False, supply=6861485377.335128
+  2. fetch_onchain_token: CoinGecko Analyst /onchain/networks/solana/tokens/{mint} answered -> dex_price=$0.2032667515, reserve=$3261859.2298263614, dex_vol24h=$2046484.56836527
+  3. fetch_market: CoinGecko /coins/{id} returned market data -> price=$0.203729, mcap=$676252173
+  4. fetch_liquidity: CoinGecko Analyst /onchain/.../pools: summed pool reserves + 24h flow -> liquidity=$3118726.43, pools=20, buys=16186, sells=15872
+  5. fetch_onchain: parsed SPL mint account -> mint_auth_renounced=True, freeze=False, supply=6861485377.257155
   6. fetch_holders: getTokenLargestAccounts vs total supply -> top10=None%, top1=None%
-  7. fetch_age: oldest mint signature (capped pagination) -> age_days≈None
-  8. synthesize: deterministic fact-bound composer (no LLM configured) -> composer
+  7. fetch_top_holders: CoinGecko Analyst /onchain/.../top_holders answered -> cg_top10=64.7%, cg_top1=24.78%, labeled=0/10
+  8. fetch_age: oldest mint signature (capped pagination) + ATH-date floor -> age_days≈1043.3, complete=False
+  9. synthesize: deterministic fact-bound composer (no LLM configured) -> composer
 
-Sources: {"coingecko_trending": {"source": "stale-cache", "error": "URLError: <urlopen error timed out>", "url": "https://api.coingecko.com/api/v3/search/trending"}, "coingecko_coin": {"source": "error", "error": "CoinGecko unreachable this run (circuit breaker)", "url": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false"}, "geckoterminal_token": {"source": "live", "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"}, "geckoterminal_liquidity": {"source": "live", "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools?page=1", "pools": [{"name": "JUP / SOL", "reserve_usd": 1368473.8135, "volume_24h_usd": "646073.315704694"}, {"name": "JUP / SOL", "reserve_usd": 413907.0366, "volume_24h_usd": "1158522.09841442"}, {"name": "JUP / USDC", "reserve_usd": 177200.0853, "volume_24h_usd": "97437.3594600572"}, {"name": "JUP / JitoSOL", "reserve_usd": 297943.074, "volume_24h_usd": "30430.0743171821"}, {"name": "JUP / SOL", "reserve_usd": 162331.0459, "volume_24h_usd": "47986.7856195476"}]}, "solana_rpc": "https://api.mainnet-beta.solana.com"}
+Sources: {"coingecko_plan": "analyst", "coingecko_key_origin": "credentials-file", "coingecko_trending": {"source": "cache", "url": "https://pro-api.coingecko.com/api/v3/search/trending"}, "coingecko_coin": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false"}, "coingecko_onchain_token": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"}, "coingecko_onchain_pools": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools"}, "coingecko_onchain_top_holders": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_holders"}, "solana_rpc": "https://api.mainnet-beta.solana.com"}
 Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.

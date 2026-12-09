@@ -1,0 +1,190 @@
+{
+  "query": "Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump",
+  "token": {
+    "name": "MoonGoat",
+    "symbol": "MGOAT",
+    "coingecko_id": null,
+    "mint": "Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump",
+    "categories": []
+  },
+  "market": {
+    "name": "MoonGoat",
+    "symbol": "MGOAT",
+    "price_usd": 4.26755419e-06,
+    "fdv_usd": 8535.1083804458,
+    "liquidity_usd": 3291.98,
+    "dex_pools": [
+      {
+        "name": "MGOAT / SOL",
+        "address": "HxH837TQci2zQxNSvbd5X9ABcVVFXLEgwqg766vxBN6M",
+        "reserve_usd": 3291.9782,
+        "volume_24h_usd": "306.6353001435",
+        "buys_24h": 45,
+        "sells_24h": 31,
+        "pool_created_at": "2026-12-09T13:08:09Z"
+      }
+    ],
+    "dex_pool_count": 1,
+    "dex_buys_24h": 45,
+    "dex_sells_24h": 31,
+    "dex_unique_traders_24h": 5,
+    "oldest_pool_created_at": "2026-12-09T13:08:09Z",
+    "dex_volume_24h_usd": 306.64
+  },
+  "onchain": {
+    "mint": "Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump",
+    "rpc": {
+      "source": "live",
+      "endpoint": "https://api.mainnet-beta.solana.com"
+    },
+    "exists": true,
+    "owner_program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "is_token_2022": true,
+    "mint_authority": null,
+    "mint_authority_renounced": true,
+    "freeze_authority": null,
+    "freeze_authority_present": false,
+    "supply_raw": 2000000000000000,
+    "decimals": 6,
+    "is_initialized": true,
+    "supply_ui": 2000000000.0,
+    "top_accounts": [],
+    "first_seen_block_time": 1796821689,
+    "age_days_approx": 0.0,
+    "age_complete": true,
+    "note": "full signature history paginated"
+  },
+  "movement_explanation": [
+    "On-chain flow (CoinGecko Analyst pools): 45 buys vs 31 sells in 24h (buy/sell ratio 1.45, 5 unique traders) \u2014 buyers are pressing; momentum is demand-led."
+  ],
+  "risk": {
+    "trust_score": 50,
+    "verdict": "HIGH RISK \u2014 multiple structural red flags; size accordingly or avoid",
+    "red_flags": [
+      {
+        "severity": "medium",
+        "name": "Token-2022 mint",
+        "detail": "Token-2022 supports extensions (transfer fees, hooks, permanent delegate). Verify which extensions are enabled before trusting it.",
+        "deduct": 5
+      },
+      {
+        "severity": "medium",
+        "name": "Holder concentration unverified",
+        "detail": "Neither Solana RPC largest-accounts nor CoinGecko Analyst top-holders returned a holder breakdown for this mint yet (common in a token's first minutes). Concentration \u2014 a core rug signal \u2014 is unknown, not clean.",
+        "deduct": 7
+      },
+      {
+        "severity": "high",
+        "name": "Brand-new token (~0.0 days old)",
+        "detail": "Less than a day of history: no track record, highest rug/scam base rate.",
+        "deduct": 15
+      },
+      {
+        "severity": "medium",
+        "name": "No CoinGecko market cap",
+        "detail": "CoinGecko has no reliable market-cap figure \u2014 the token may be unlisted, illiquid, or too new to price.",
+        "deduct": 8
+      },
+      {
+        "severity": "high",
+        "name": "Extremely thin DEX liquidity ($3.3K)",
+        "detail": "Under $5K of visible DEX liquidity: even a small sell can crater the price, and the pool can be pulled with minimal capital.",
+        "deduct": 15
+      }
+    ],
+    "positives": [
+      {
+        "name": "Mint authority renounced",
+        "detail": "Supply cannot be inflated by the creator."
+      },
+      {
+        "name": "No freeze authority",
+        "detail": "Holders cannot be frozen out of selling by an authority."
+      }
+    ]
+  },
+  "sources": {
+    "coingecko_plan": "analyst",
+    "coingecko_key_origin": "credentials-file",
+    "coingecko_trending": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/search/trending"
+    },
+    "coingecko_coin": {
+      "source": "error",
+      "error": "not found (404)",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/solana/contract/Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump"
+    },
+    "coingecko_onchain_token": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump"
+    },
+    "coingecko_onchain_pools": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump/pools"
+    },
+    "coingecko_onchain_top_holders": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump/top_holders"
+    },
+    "solana_rpc": "https://api.mainnet-beta.solana.com"
+  },
+  "disclaimer": "Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.",
+  "resolution": {
+    "mint": "Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump",
+    "coin_id": null,
+    "pinned": true,
+    "method": "mint"
+  },
+  "agent_trace": [
+    {
+      "step": 1,
+      "tool": "resolve_identity",
+      "decision": "input parses as a base58 mint address",
+      "outcome": "mint=Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump"
+    },
+    {
+      "step": 2,
+      "tool": "fetch_onchain_token",
+      "decision": "CoinGecko Analyst /onchain/networks/solana/tokens/{mint} answered",
+      "outcome": "dex_price=$4.26755419e-06, reserve=$None, dex_vol24h=$None"
+    },
+    {
+      "step": 3,
+      "tool": "fetch_market",
+      "decision": "CoinGecko /coins/{id} returned market data",
+      "outcome": "price=$4.26755419e-06, mcap=$None"
+    },
+    {
+      "step": 4,
+      "tool": "fetch_liquidity",
+      "decision": "CoinGecko Analyst /onchain/.../pools: summed pool reserves + 24h flow",
+      "outcome": "liquidity=$3291.98, pools=1, buys=45, sells=31"
+    },
+    {
+      "step": 5,
+      "tool": "fetch_onchain",
+      "decision": "parsed SPL mint account",
+      "outcome": "mint_auth_renounced=True, freeze=False, supply=2000000000.0"
+    },
+    {
+      "step": 6,
+      "tool": "fetch_holders",
+      "decision": "getTokenLargestAccounts vs total supply",
+      "outcome": "top10=None%, top1=None%"
+    },
+    {
+      "step": 7,
+      "tool": "fetch_age",
+      "decision": "oldest mint signature (capped pagination) + ATH-date floor",
+      "outcome": "age_days\u22480.0, complete=True"
+    },
+    {
+      "step": 8,
+      "tool": "synthesize",
+      "decision": "deterministic fact-bound composer (no LLM configured)",
+      "outcome": "composer"
+    }
+  ],
+  "narrative": "MoonGoat scores 50/100 \u2014 high risk. The biggest concern is: token-2022 mint. This is due-diligence information, not a buy or sell recommendation."
+}

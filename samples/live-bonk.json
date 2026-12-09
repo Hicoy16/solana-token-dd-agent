@@ -1,0 +1,369 @@
+{
+  "query": "bonk",
+  "token": {
+    "name": "Bonk",
+    "symbol": "bonk",
+    "coingecko_id": "bonk",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "categories": [
+      "BNB Chain Ecosystem",
+      "Solana Ecosystem",
+      "Polygon Ecosystem",
+      "Meme",
+      "Arbitrum Ecosystem",
+      "Ethereum Ecosystem",
+      "Aptos Ecosystem",
+      "Dog-Themed",
+      "Solana Meme",
+      "Neon Ecosystem",
+      "GMCI Meme Index",
+      "GMCI Index",
+      "Made in USA",
+      "Unichain Ecosystem",
+      "Coinbase 50 Index",
+      "4chan-Themed"
+    ]
+  },
+  "market": {
+    "id": "bonk",
+    "name": "Bonk",
+    "symbol": "bonk",
+    "price_usd": 1.91e-06,
+    "market_cap_usd": 167993603,
+    "fdv_usd": 167993603,
+    "volume_24h_usd": 16250424,
+    "liquidity_usd": 663668.29,
+    "rank": 159,
+    "change_1h_pct": 1.79018,
+    "change_24h_pct": -0.94476,
+    "change_7d_pct": -12.25528,
+    "change_30d_pct": -31.83745,
+    "ath_change_pct": -96.72251,
+    "ath_date": "2024-11-19T20:01:06.000Z",
+    "categories": [
+      "BNB Chain Ecosystem",
+      "Solana Ecosystem",
+      "Polygon Ecosystem",
+      "Meme",
+      "Arbitrum Ecosystem",
+      "Ethereum Ecosystem",
+      "Aptos Ecosystem",
+      "Dog-Themed",
+      "Solana Meme",
+      "Neon Ecosystem",
+      "GMCI Meme Index",
+      "GMCI Index",
+      "Made in USA",
+      "Unichain Ecosystem",
+      "Coinbase 50 Index",
+      "4chan-Themed"
+    ],
+    "trending": false,
+    "avg_bid_ask_spread_pct": 0.824,
+    "developer": {
+      "stars": null,
+      "forks": null,
+      "subscribers": null,
+      "commit_count_4w": null
+    },
+    "community": {
+      "twitter_followers": null,
+      "telegram_users": null,
+      "reddit_subscribers": null
+    },
+    "homepage": "https://www.bonkcoin.com/",
+    "description_en": "Bonk is a dog-themed memecoin on the Solana blockchain, launched on Christmas Day 2022 to revitalize the Solana community following the FTX collapse. Created by an anonymous team of 22 Solana developers and builders, Bonk distributed 50% of its total 100 trillion token supply via airdrop to community members including NFT collectors, developers, and artists. \n\nThe project positions itself as \"the ",
+    "dex_volume_24h_usd": 389315.659192005,
+    "onchain_total_reserve_usd": 1311132.1890011868,
+    "dex_pools": [
+      {
+        "name": "Bonk / SOL",
+        "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+        "reserve_usd": 188263.0689,
+        "volume_24h_usd": "173561.88997984",
+        "buys_24h": 4156,
+        "sells_24h": 4017,
+        "pool_created_at": "2026-05-01T00:00:04Z"
+      },
+      {
+        "name": "Bonk / USDC",
+        "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+        "reserve_usd": 185827.6261,
+        "volume_24h_usd": "153264.324650082",
+        "buys_24h": 454,
+        "sells_24h": 599,
+        "pool_created_at": "2026-05-01T01:08:20Z"
+      },
+      {
+        "name": "Bonk / SOL",
+        "address": "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+        "reserve_usd": 81657.9737,
+        "volume_24h_usd": "402.0410600727",
+        "buys_24h": 1,
+        "sells_24h": 115,
+        "pool_created_at": "2023-07-05T14:39:01Z"
+      },
+      {
+        "name": "Bonk / SOL",
+        "address": "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1",
+        "reserve_usd": 48559.0848,
+        "volume_24h_usd": "5395.6008162743",
+        "buys_24h": 199,
+        "sells_24h": 359,
+        "pool_created_at": "2023-07-05T14:33:04Z"
+      },
+      {
+        "name": "Bonk / SOL",
+        "address": "AtcGozT6i1GR3wJAjVwRwmt7qbHqZrBUqKs2DcMAKoVe",
+        "reserve_usd": 30931.9765,
+        "volume_24h_usd": "9363.5650114566",
+        "buys_24h": 53,
+        "sells_24h": 63,
+        "pool_created_at": "2024-03-19T03:11:43Z"
+      }
+    ],
+    "dex_pool_count": 20,
+    "dex_buys_24h": 6882,
+    "dex_sells_24h": 7394,
+    "dex_unique_traders_24h": 4084,
+    "oldest_pool_created_at": "2023-01-05T08:16:55Z"
+  },
+  "onchain": {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "rpc": {
+      "source": "live",
+      "endpoint": "https://api.mainnet-beta.solana.com"
+    },
+    "exists": true,
+    "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "is_token_2022": false,
+    "mint_authority": null,
+    "mint_authority_renounced": true,
+    "freeze_authority": null,
+    "freeze_authority_present": false,
+    "supply_raw": 8799426207050527840,
+    "decimals": 5,
+    "is_initialized": true,
+    "supply_ui": 87994262070505.28,
+    "top_accounts": [],
+    "cg_top_holders": [
+      {
+        "rank": 1,
+        "address": "51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j",
+        "label": null,
+        "percentage": 10.6207,
+        "value_usd": 17884432.47
+      },
+      {
+        "rank": 2,
+        "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+        "label": "Wallet 3",
+        "percentage": 9.4858,
+        "value_usd": 15973343.89
+      },
+      {
+        "rank": 3,
+        "address": "5LnceirzvTMr1Knv2gnw71iM96q35PEGeRZ7iRiXYzA7",
+        "label": null,
+        "percentage": 6.0996,
+        "value_usd": 10271245.82
+      },
+      {
+        "rank": 4,
+        "address": "3B7XAQrLoEMDEGvX8569F9GRb9PcXXocJmj5wvhhei9z",
+        "label": null,
+        "percentage": 3.0554,
+        "value_usd": 5145051.34
+      },
+      {
+        "rank": 5,
+        "address": "8Mm46CsqxiyAputDUp2cXHg41HE3BfynTeMBDwzrMZQH",
+        "label": null,
+        "percentage": 2.9535,
+        "value_usd": 4973518.53
+      },
+      {
+        "rank": 6,
+        "address": "7Uc3WjHJrx39jFXLoAj4xSJZvHnwdFuaPocp4Me8YvYG",
+        "label": null,
+        "percentage": 2.2244,
+        "value_usd": 3745758.5
+      },
+      {
+        "rank": 7,
+        "address": "AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5",
+        "label": null,
+        "percentage": 2.0249,
+        "value_usd": 3409703.95
+      },
+      {
+        "rank": 8,
+        "address": "2Ejnns2Fd5gsZdFJbnkZmQEwbrgoiMc2ikKcS2z2Ps3e",
+        "label": null,
+        "percentage": 1.7768,
+        "value_usd": 2991918.81
+      },
+      {
+        "rank": 9,
+        "address": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
+        "label": null,
+        "percentage": 1.4808,
+        "value_usd": 2493527.1
+      },
+      {
+        "rank": 10,
+        "address": "1tjoQzWg21ceMAhyLVs4s2Zc1Pm27mLTcJ9EfEFu7km",
+        "label": null,
+        "percentage": 1.2432,
+        "value_usd": 2093412.05
+      }
+    ],
+    "cg_top10_share_pct": 40.97,
+    "cg_top1_share_pct": 10.62,
+    "cg_labeled_top10": 1,
+    "cg_holders_updated_at": "2026-12-09T13:03:09.564Z",
+    "top10_share_pct": 40.97,
+    "top1_share_pct": 10.62,
+    "holders_source": "coingecko-analyst",
+    "first_seen_block_time": 1796813208,
+    "age_days_approx": 749.7,
+    "age_complete": false,
+    "note": "lower bound: oldest signature found in capped pagination",
+    "age_floor_source": "coingecko_ath_date"
+  },
+  "movement_explanation": [
+    "Price is down 0.9% in 24h (1h: +1.8%, 7d: -12.3%).",
+    "DEX pools account for ~2% of reported 24h volume (onchain pool volume vs CoinGecko total) \u2014 most flow is on centralized exchanges.",
+    "On-chain flow (CoinGecko Analyst pools): 6,882 buys vs 7,394 sells in 24h (buy/sell ratio 0.93, 4,084 unique traders) \u2014 flow is roughly two-sided, no clear pressure.",
+    "Price sits 97% below its all-time high (2024-11-19)."
+  ],
+  "risk": {
+    "trust_score": 86,
+    "verdict": "LOW RISK (relative) \u2014 structure looks sound; still do your own research",
+    "red_flags": [
+      {
+        "severity": "medium",
+        "name": "Moderate holder concentration (top 10 hold 40.97%)",
+        "detail": "Concentration is elevated but not extreme; check whether top holders are pools/exchanges or insiders.",
+        "deduct": 7
+      },
+      {
+        "severity": "medium",
+        "name": "DEX-visible liquidity is thin vs market cap (0.4%)",
+        "detail": "Only $663.7K sits in visible DEX pools against a $167.99M market cap, but this is a top-200 token whose depth mostly lives on centralized exchanges (not counted here). On-chain exits may still slip; CEX exits are the deeper route.",
+        "deduct": 7
+      }
+    ],
+    "positives": [
+      {
+        "name": "Mint authority renounced",
+        "detail": "Supply cannot be inflated by the creator."
+      },
+      {
+        "name": "No freeze authority",
+        "detail": "Holders cannot be frozen out of selling by an authority."
+      },
+      {
+        "name": "Top holders partly identified (CoinGecko Analyst)",
+        "detail": "1 of the top-10 holders carry CoinGecko labels (known wallets/pools), so concentration can be attributed instead of guessed. Unlabeled top holders still warrant a manual check."
+      },
+      {
+        "name": "Established on-chain history",
+        "detail": "Mint has existed for ~749.7 days."
+      },
+      {
+        "name": "Top-200 market-cap rank",
+        "detail": "CoinGecko rank #159 implies broad exchange coverage and scrutiny."
+      }
+    ]
+  },
+  "sources": {
+    "coingecko_plan": "analyst",
+    "coingecko_key_origin": "credentials-file",
+    "coingecko_trending": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/search/trending"
+    },
+    "coingecko_coin": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/bonk?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false"
+    },
+    "coingecko_onchain_token": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    },
+    "coingecko_onchain_pools": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools"
+    },
+    "coingecko_onchain_top_holders": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders"
+    },
+    "solana_rpc": "https://api.mainnet-beta.solana.com"
+  },
+  "disclaimer": "Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.",
+  "resolution": {
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "coin_id": "bonk",
+    "pinned": true,
+    "method": "pinned-symbol"
+  },
+  "agent_trace": [
+    {
+      "step": 1,
+      "tool": "resolve_identity",
+      "decision": "symbol 'bonk' is in the pinned canonical map (spoof-safe)",
+      "outcome": "coingecko_id=bonk, mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    },
+    {
+      "step": 2,
+      "tool": "fetch_onchain_token",
+      "decision": "CoinGecko Analyst /onchain/networks/solana/tokens/{mint} answered",
+      "outcome": "dex_price=$1.911592256e-06, reserve=$1311132.1890011868, dex_vol24h=$389315.659192005"
+    },
+    {
+      "step": 3,
+      "tool": "fetch_market",
+      "decision": "CoinGecko /coins/{id} returned market data",
+      "outcome": "price=$1.91e-06, mcap=$167993603"
+    },
+    {
+      "step": 4,
+      "tool": "fetch_liquidity",
+      "decision": "CoinGecko Analyst /onchain/.../pools: summed pool reserves + 24h flow",
+      "outcome": "liquidity=$663668.29, pools=20, buys=6882, sells=7394"
+    },
+    {
+      "step": 5,
+      "tool": "fetch_onchain",
+      "decision": "parsed SPL mint account",
+      "outcome": "mint_auth_renounced=True, freeze=False, supply=87994262070505.28"
+    },
+    {
+      "step": 6,
+      "tool": "fetch_holders",
+      "decision": "getTokenLargestAccounts vs total supply",
+      "outcome": "top10=None%, top1=None%"
+    },
+    {
+      "step": 7,
+      "tool": "fetch_top_holders",
+      "decision": "CoinGecko Analyst /onchain/.../top_holders answered",
+      "outcome": "cg_top10=40.97%, cg_top1=10.62%, labeled=1/10"
+    },
+    {
+      "step": 8,
+      "tool": "fetch_age",
+      "decision": "oldest mint signature (capped pagination) + ATH-date floor",
+      "outcome": "age_days\u2248749.7, complete=False"
+    },
+    {
+      "step": 9,
+      "tool": "synthesize",
+      "decision": "deterministic fact-bound composer (no LLM configured)",
+      "outcome": "composer"
+    }
+  ],
+  "narrative": "Bonk scores 86/100 \u2014 low risk (relative). It moved -0.9% in 24h; DEX pools account for ~2% of reported 24h volume (onchain pool volume vs CoinGecko total) \u2014 most flow is on centralized exchanges. The biggest concern is: moderate holder concentration (top 10 hold 40.97%). This is due-diligence information, not a buy or sell recommendation."
+}

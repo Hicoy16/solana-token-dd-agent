@@ -53,6 +53,40 @@ def test_mint_detection():
     assert is_probable_mint("DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263")
     assert not is_probable_mint("BONK")
 
+def test_age_lower_bound_not_brand_new():
+    # Capped pagination (age_complete=False): a 0.1d lower bound on a busy
+    # token must not trigger the brand-new flag.
+    chain = {"mint": "x", "exists": True, "mint_authority_renounced": True,
+             "age_days_approx": 0.1, "age_complete": False}
+    r = assess({"price_usd": 1.0, "market_cap_usd": 10_000_000}, chain)
+    assert not any("Brand-new" in f["name"] for f in r["red_flags"]), r["red_flags"]
+    chain["age_complete"] = True
+    r2 = assess({"price_usd": 1.0, "market_cap_usd": 10_000_000}, chain)
+    assert any("Brand-new" in f["name"] for f in r2["red_flags"])
+
+def test_analyst_key_file_fallback():
+    import tempfile
+    from coingecko import CoinGecko
+    saved = {k: os.environ.get(k) for k in ("COINGECKO_API_KEY", "COINGECKO_PRO", "COINGECKO_API_KEY_FILE")}
+    try:
+        os.environ.pop("COINGECKO_API_KEY", None)
+        os.environ.pop("COINGECKO_PRO", None)
+        with tempfile.NamedTemporaryFile("w", delete=False) as f:
+            f.write("CG-testkey-not-real\n")
+            path = f.name
+        os.environ["COINGECKO_API_KEY_FILE"] = path
+        cg = CoinGecko()
+        assert cg.plan == "analyst" and cg.key_origin == "credentials-file"
+        assert cg.base.startswith("https://pro-api.coingecko.com")
+        assert cg._headers().get("x-cg-pro-api-key") == "CG-testkey-not-real"
+        os.unlink(path)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
 def test_movement_thin_book_warning():
     bullets = explain_movement({"change_24h_pct": 40, "change_1h_pct": 5, "change_7d_pct": 90,
                                 "volume_24h_usd": 1000, "market_cap_usd": 1_000_000})

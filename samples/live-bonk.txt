@@ -3,40 +3,55 @@
   Mint: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
 ================================================================
 
-TRUST SCORE: 90/100
+TRUST SCORE: 86/100
 VERDICT: LOW RISK (relative) — structure looks sound; still do your own research
 
-AGENT SUMMARY: Bonk scores 90/100 — low risk (relative). It moved -3.1% in 24h; Price sits 97% below its all-time high (2024-11-19). The biggest concern is: on-chain data unavailable (rpc unreachable). On-chain checks could not run this time, so treat the score as provisional. This is due-diligence information, not a buy or sell recommendation.
+AGENT SUMMARY: Bonk scores 86/100 — low risk (relative). It moved -0.9% in 24h; DEX pools account for ~2% of reported 24h volume (onchain pool volume vs CoinGecko total) — most flow is on centralized exchanges. The biggest concern is: moderate holder concentration (top 10 hold 40.97%). This is due-diligence information, not a buy or sell recommendation.
 
 -- Market (CoinGecko) --
-  Price: $0.00000188   24h: -3.08%   7d: -12.21%   30d: -30.58%
-  Market cap: $165.66M (rank #159)   24h volume: $16.39M
-  Liquidity (visible DEX): n/a   FDV: $165.66M
+  Price: $0.00000191   24h: -0.94%   7d: -12.26%   30d: -31.84%
+  Market cap: $167.99M (rank #159)   24h volume: $16.25M
+  Liquidity (visible DEX): $663.7K   FDV: $167.99M
+  DEX flow 24h (CoinGecko Analyst pools): 6,882 buys / 7,394 sells · 4084 unique traders · 20 pools
   Categories: BNB Chain Ecosystem, Solana Ecosystem, Polygon Ecosystem, Meme, Arbitrum Ecosystem, Ethereum Ecosystem, Aptos Ecosystem, Dog-Themed, Solana Meme, Neon Ecosystem, GMCI Meme Index, GMCI Index, Made in USA, Unichain Ecosystem, Coinbase 50 Index, 4chan-Themed   Trending: no
 
 -- Why did it move? --
-  - Price is down 3.1% in 24h (1h: +0.0%, 7d: -12.2%).
+  - Price is down 0.9% in 24h (1h: +1.8%, 7d: -12.3%).
+  - DEX pools account for ~2% of reported 24h volume (onchain pool volume vs CoinGecko total) — most flow is on centralized exchanges.
+  - On-chain flow (CoinGecko Analyst pools): 6,882 buys vs 7,394 sells in 24h (buy/sell ratio 0.93, 4,084 unique traders) — flow is roughly two-sided, no clear pressure.
   - Price sits 97% below its all-time high (2024-11-19).
 
 -- On-chain (Solana RPC) --
-  RPC unreachable — on-chain checks unavailable this run (not evidence about the token).
-  Supply: None (decimals None)   Token-2022: no
-  Top-10 holders: n/a% of supply   Top-1: n/a%
-  Token age (approx): n/a days
+  Mint authority: RENOUNCED
+  Freeze authority: none
+  Supply: 87994262070505.28 (decimals 5)   Token-2022: no
+  Top-10 holders: 40.97% of supply   Top-1: 10.62%
+  CoinGecko Analyst top holders: #1 10.6207%; #2 9.4858% [Wallet 3]; #3 6.0996% · 1/10 labeled
+  Token age (approx): 749.7 days
 
 -- Red flags --
-  [MEDIUM] On-chain data unavailable (RPC unreachable) (-10)
-      Solana RPC endpoints did not answer, so mint/freeze authority and holder checks could not run. Re-run when connectivity returns — do not treat this token as verified.
+  [MEDIUM] Moderate holder concentration (top 10 hold 40.97%) (-7)
+      Concentration is elevated but not extreme; check whether top holders are pools/exchanges or insiders.
+  [MEDIUM] DEX-visible liquidity is thin vs market cap (0.4%) (-7)
+      Only $663.7K sits in visible DEX pools against a $167.99M market cap, but this is a top-200 token whose depth mostly lives on centralized exchanges (not counted here). On-chain exits may still slip; CEX exits are the deeper route.
 
 -- Positives --
+  + Mint authority renounced — Supply cannot be inflated by the creator.
+  + No freeze authority — Holders cannot be frozen out of selling by an authority.
+  + Top holders partly identified (CoinGecko Analyst) — 1 of the top-10 holders carry CoinGecko labels (known wallets/pools), so concentration can be attributed instead of guessed. Unlabeled top holders still warrant a manual check.
+  + Established on-chain history — Mint has existed for ~749.7 days.
   + Top-200 market-cap rank — CoinGecko rank #159 implies broad exchange coverage and scrutiny.
 
 -- Agent trace (tool decisions) --
   1. resolve_identity: symbol 'bonk' is in the pinned canonical map (spoof-safe) -> coingecko_id=bonk, mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
-  2. fetch_market: CoinGecko /coins/{id} returned market data -> price=$1.88e-06, mcap=$165656364
-  3. fetch_liquidity: summed GeckoTerminal pool reserves for the mint -> liquidity=$None, top_pools=0
-  4. fetch_onchain: all Solana RPC endpoints timed out -> on-chain section marked as data gap; dependent tools skipped
-  5. synthesize: deterministic fact-bound composer (no LLM configured) -> composer
+  2. fetch_onchain_token: CoinGecko Analyst /onchain/networks/solana/tokens/{mint} answered -> dex_price=$1.911592256e-06, reserve=$1311132.1890011868, dex_vol24h=$389315.659192005
+  3. fetch_market: CoinGecko /coins/{id} returned market data -> price=$1.91e-06, mcap=$167993603
+  4. fetch_liquidity: CoinGecko Analyst /onchain/.../pools: summed pool reserves + 24h flow -> liquidity=$663668.29, pools=20, buys=6882, sells=7394
+  5. fetch_onchain: parsed SPL mint account -> mint_auth_renounced=True, freeze=False, supply=87994262070505.28
+  6. fetch_holders: getTokenLargestAccounts vs total supply -> top10=None%, top1=None%
+  7. fetch_top_holders: CoinGecko Analyst /onchain/.../top_holders answered -> cg_top10=40.97%, cg_top1=10.62%, labeled=1/10
+  8. fetch_age: oldest mint signature (capped pagination) + ATH-date floor -> age_days≈749.7, complete=False
+  9. synthesize: deterministic fact-bound composer (no LLM configured) -> composer
 
-Sources: {"coingecko_trending": {"source": "cache", "url": "https://api.coingecko.com/api/v3/search/trending"}, "coingecko_coin": {"source": "cache", "url": "https://api.coingecko.com/api/v3/coins/bonk?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false"}, "geckoterminal_liquidity": {"source": "error", "error": "URLError: <urlopen error timed out>", "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1"}, "solana_rpc": "unreachable"}
+Sources: {"coingecko_plan": "analyst", "coingecko_key_origin": "credentials-file", "coingecko_trending": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/search/trending"}, "coingecko_coin": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/coins/bonk?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false"}, "coingecko_onchain_token": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"}, "coingecko_onchain_pools": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools"}, "coingecko_onchain_top_holders": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders"}, "solana_rpc": "https://api.mainnet-beta.solana.com"}
 Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.

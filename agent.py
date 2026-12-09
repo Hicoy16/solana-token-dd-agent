@@ -40,7 +40,8 @@ class Agent:
         self.cg = CoinGecko()
         self.rpc = SolanaRPC()
         self.trace = []
-        self.sources = {}
+        self.sources = {"coingecko_plan": self.cg.plan,
+                        "coingecko_key_origin": self.cg.key_origin}
 
     def _step(self, tool, decision, outcome):
         self.trace.append({"step": len(self.trace) + 1, "tool": tool,
@@ -110,6 +111,25 @@ class Agent:
                                "on-chain tools will be skipped; verdict marked provisional")
         self.sources["coingecko_coin"] = cg_meta
         market = market_from_cg(cg_data, trending_ids)
+        # Analyst onchain token info: fills DEX-side gaps and can resolve
+        # the CoinGecko coin id for a bare mint.
+        if mint and self.cg.plan == "analyst":
+            oc, ocmeta = self.cg.onchain_token(mint)
+            self.sources["coingecko_onchain_token"] = ocmeta
+            if oc:
+                if not market.get("id") and oc.get("coingecko_coin_id"):
+                    market["id"] = oc["coingecko_coin_id"]
+                for k in ("name", "symbol", "price_usd", "fdv_usd", "market_cap_usd"):
+                    if market.get(k) is None and oc.get(k) is not None:
+                        market[k] = oc[k]
+                if oc.get("dex_volume_24h_usd") is not None:
+                    market["dex_volume_24h_usd"] = oc["dex_volume_24h_usd"]
+                if oc.get("total_reserve_usd") is not None:
+                    market["onchain_total_reserve_usd"] = oc["total_reserve_usd"]
+                self._step("fetch_onchain_token",
+                           "CoinGecko Analyst /onchain/networks/solana/tokens/{mint} answered",
+                           f"dex_price=${oc.get('price_usd')}, reserve=${oc.get('total_reserve_usd')}, "
+                           f"dex_vol24h=${oc.get('dex_volume_24h_usd')}")
         if market.get("price_usd") is not None:
             self._step("fetch_market", "CoinGecko /coins/{id} returned market data",
                        f"price=${market['price_usd']}, mcap=${market.get('market_cap_usd')}")
@@ -135,6 +155,31 @@ class Agent:
         return market, mint
 
     def fetch_liquidity(self, mint, market):
+        # Analyst onchain pools first (reserves + 24h buy/sell flow);
+        # GeckoTerminal is the keyless fallback.
+        if self.cg.plan == "analyst":
+            oc, ocmeta = self.cg.onchain_pools(mint)
+            self.sources["coingecko_onchain_pools"] = ocmeta
+            if oc.get("liquidity_usd") is not None:
+                market["liquidity_usd"] = oc["liquidity_usd"]
+                market["dex_pools"] = oc["pools"]
+                market["dex_pool_count"] = oc["pool_count"]
+                market["dex_buys_24h"] = oc["buys_24h"]
+                market["dex_sells_24h"] = oc["sells_24h"]
+                market["dex_unique_traders_24h"] = oc["unique_traders_24h"]
+                market["oldest_pool_created_at"] = oc["oldest_pool_created_at"]
+                dex_vol = sum(float(p["volume_24h_usd"]) for p in oc["pools"]
+                              if p.get("volume_24h_usd"))
+                if dex_vol and market.get("dex_volume_24h_usd") is None:
+                    market["dex_volume_24h_usd"] = round(dex_vol, 2)
+                self._step("fetch_liquidity",
+                           "CoinGecko Analyst /onchain/.../pools: summed pool reserves + 24h flow",
+                           f"liquidity=${oc['liquidity_usd']}, pools={oc['pool_count']}, "
+                           f"buys={oc['buys_24h']}, sells={oc['sells_24h']}")
+                return market
+            self._step("fetch_liquidity",
+                       "Analyst onchain pools returned nothing; falling back to GeckoTerminal",
+                       f"source={ocmeta.get('source')}, error={ocmeta.get('error')}")
         liq, meta = self.cg.dex_liquidity_usd(mint)
         market["liquidity_usd"] = liq
         pools = meta.get("pools") or []
@@ -146,7 +191,7 @@ class Agent:
                    f"liquidity=${liq}, top_pools={len(pools)}")
         return market
 
-    def fetch_onchain(self, mint):
+    def fetch_onchain(self, mint, market=None):
         chain = self.rpc.mint_facts(mint)
         if chain.get("unreachable"):
             self._step("fetch_onchain", "all Solana RPC endpoints timed out",
@@ -165,9 +210,43 @@ class Agent:
         chain.update({k: v for k, v in holders.items() if k != "rpc"})
         self._step("fetch_holders", "getTokenLargestAccounts vs total supply",
                    f"top10={chain.get('top10_share_pct')}%, top1={chain.get('top1_share_pct')}%")
+        # Analyst top holders: labeled holder list cross-checks the RPC
+        # concentration read and identifies known wallets when labeled.
+        if self.cg.plan == "analyst":
+            th, thmeta = self.cg.onchain_top_holders(mint)
+            self.sources["coingecko_onchain_top_holders"] = thmeta
+            if th:
+                chain["cg_top_holders"] = th["holders"]
+                chain["cg_top10_share_pct"] = th["top10_share_pct"]
+                chain["cg_top1_share_pct"] = th["top1_share_pct"]
+                chain["cg_labeled_top10"] = th["labeled_top10"]
+                chain["cg_holders_updated_at"] = th["last_updated_at"]
+                if chain.get("top10_share_pct") is None and th["top10_share_pct"] is not None:
+                    chain["top10_share_pct"] = th["top10_share_pct"]
+                    chain["top1_share_pct"] = th["top1_share_pct"]
+                    chain["holders_source"] = "coingecko-analyst"
+                self._step("fetch_top_holders",
+                           "CoinGecko Analyst /onchain/.../top_holders answered",
+                           f"cg_top10={th['top10_share_pct']}%, cg_top1={th['top1_share_pct']}%, "
+                           f"labeled={th['labeled_top10']}/10")
         chain.update(self.rpc.token_age(mint))
-        self._step("fetch_age", "oldest mint signature (capped pagination)",
-                   f"age_days≈{chain.get('age_days_approx')}")
+        # ATH-date floor: the token provably traded on its ATH date, so
+        # age >= days since then. Rescues busy tokens whose capped RPC
+        # pagination only reaches back minutes.
+        ath = (market or {}).get("ath_date")
+        if ath:
+            try:
+                import datetime
+                ath_ts = datetime.datetime.fromisoformat(ath.replace("Z", "+00:00")).timestamp()
+                import time as _time
+                floor_days = round((_time.time() - ath_ts) / 86400, 1)
+                if floor_days > (chain.get("age_days_approx") or 0):
+                    chain["age_days_approx"] = floor_days
+                    chain["age_floor_source"] = "coingecko_ath_date"
+            except Exception:
+                pass
+        self._step("fetch_age", "oldest mint signature (capped pagination) + ATH-date floor",
+                   f"age_days≈{chain.get('age_days_approx')}, complete={chain.get('age_complete')}")
         self.sources["solana_rpc"] = self.rpc.used
         return chain
 
@@ -230,7 +309,7 @@ class Agent:
         market, mint = self.fetch_market(ident)
         if mint:
             market = self.fetch_liquidity(mint, market)
-            chain = self.fetch_onchain(mint)
+            chain = self.fetch_onchain(mint, market)
         else:
             chain = {"mint": None}
             self._step("fetch_onchain", "no Solana mint resolved; on-chain tools skipped",

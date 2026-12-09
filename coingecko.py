@@ -1,11 +1,17 @@
-"""CoinGecko client: public tier by default, Analyst/Demo key via env.
+"""CoinGecko client: Analyst key when available, public tier otherwise.
 
 Design notes
 ------------
-- Reads COINGECKO_API_KEY from the environment. If set, sends it as the
-  `x-cg-pro-api-key` (Analyst/Pro) header and uses the pro host when
-  COINGECKO_PRO=1; otherwise the public host with `x-cg-demo-api-key`.
-  The free public tier works with no key at all for the endpoints used here.
+- Key resolution order: COINGECKO_API_KEY env var, then the credentials
+  file at ~/.coingecko/credentials (mode 600; override the path with
+  COINGECKO_API_KEY_FILE). The key is read at runtime only — it is never
+  logged, printed, or written to the repo.
+- When a key is present the client uses the Analyst/Pro host
+  (pro-api.coingecko.com) with the `x-cg-pro-api-key` header, which also
+  unlocks the CoinGecko onchain endpoints (token info, pools, top
+  holders). Set COINGECKO_PRO=0 to force the Demo header + public host.
+  With no key at all, the free public tier still serves the core
+  endpoints, and GeckoTerminal covers DEX liquidity.
 - File cache (TTL 90s) + exponential backoff on 429/5xx/timeouts so a
   rate-limit or a flaky network never kills a demo.
 - Every call returns (data, meta) where meta records source: live|cache|error.
@@ -37,10 +43,39 @@ def _cache_put(url, data):
     except Exception:
         pass
 
+def _load_api_key():
+    """COINGECKO_API_KEY env first, then ~/.coingecko/credentials.
+
+    Returns (key, origin) where origin is 'env' | 'credentials-file' | None.
+    The key value itself is never logged anywhere."""
+    env_key = os.environ.get("COINGECKO_API_KEY", "").strip()
+    if env_key:
+        return env_key, "env"
+    path = os.environ.get("COINGECKO_API_KEY_FILE", "").strip() or os.path.expanduser(
+        "~/.coingecko/credentials")
+    try:
+        with open(path) as f:
+            file_key = f.read().strip()
+        if file_key:
+            return file_key, "credentials-file"
+    except Exception:
+        pass
+    return "", None
+
 class CoinGecko:
     def __init__(self, api_key=None, pro=None, timeout=8, retries=2):
-        self.key = api_key if api_key is not None else os.environ.get("COINGECKO_API_KEY", "").strip()
-        self.pro = (os.environ.get("COINGECKO_PRO", "") == "1") if pro is None else pro
+        if api_key is not None:
+            self.key, self.key_origin = api_key, "explicit"
+        else:
+            self.key, self.key_origin = _load_api_key()
+        if pro is not None:
+            self.pro = pro
+        elif os.environ.get("COINGECKO_PRO", "").strip() in ("0", "1"):
+            self.pro = os.environ["COINGECKO_PRO"].strip() == "1"
+        else:
+            # A key with no explicit COINGECKO_PRO means Analyst/Pro.
+            self.pro = bool(self.key)
+        self.plan = "analyst" if (self.key and self.pro) else ("demo" if self.key else "public")
         self.base = "https://pro-api.coingecko.com/api/v3" if (self.key and self.pro) else "https://api.coingecko.com/api/v3"
         self.timeout, self.retries = timeout, retries
         self.fails = 0  # circuit breaker after 2 consecutive transport failures
@@ -104,6 +139,115 @@ class CoinGecko:
 
     def search(self, q):
         return self.get(f"/search?query={urllib.parse.quote(q)}")
+
+    # --- Analyst onchain endpoints (pro host + x-cg-pro-api-key only) ---
+    def _onchain_unavailable(self, path):
+        return None, {"source": "skipped", "plan": self.plan,
+                      "error": "CoinGecko onchain endpoints need an Analyst/Pro key",
+                      "url": self.base + path}
+
+    def onchain_token(self, mint):
+        """GET /onchain/networks/solana/tokens/{mint} (Analyst).
+
+        Returns (parsed_dict|{}, meta): DEX price, FDV/mcap, 24h DEX
+        volume, total pool reserve, linked CoinGecko coin id."""
+        path = f"/onchain/networks/solana/tokens/{mint}"
+        if self.plan != "analyst":
+            return {}, self._onchain_unavailable(path)[1]
+        data, meta = self.get(path)
+        if not data:
+            return {}, meta
+        at = ((data.get("data") or {}).get("attributes") or {})
+        def f(key):
+            try:
+                return float(at[key]) if at.get(key) is not None else None
+            except (TypeError, ValueError):
+                return None
+        vol = at.get("volume_usd") or {}
+        return {
+            "name": at.get("name"), "symbol": at.get("symbol"),
+            "coingecko_coin_id": at.get("coingecko_coin_id"),
+            "decimals": at.get("decimals"),
+            "price_usd": f("price_usd"), "fdv_usd": f("fdv_usd"),
+            "market_cap_usd": f("market_cap_usd"),
+            "total_reserve_usd": f("total_reserve_in_usd"),
+            "dex_volume_24h_usd": float(vol["h24"]) if vol.get("h24") else None,
+        }, meta
+
+    def onchain_pools(self, mint):
+        """GET /onchain/networks/solana/tokens/{mint}/pools (Analyst).
+
+        Returns (parsed_dict|{}, meta): summed pool reserves (DEX
+        liquidity), top pools with reserve/volume/24h buy-sell counts,
+        and the oldest pool creation time (a DEX-age signal)."""
+        path = f"/onchain/networks/solana/tokens/{mint}/pools"
+        if self.plan != "analyst":
+            return {}, self._onchain_unavailable(path)[1]
+        data, meta = self.get(path)
+        if not data:
+            return {}, meta
+        total, pools, buys, sells, traders, oldest = 0.0, [], 0, 0, 0, None
+        for p in data.get("data") or []:
+            at = p.get("attributes") or {}
+            def f(key, _at=at):
+                try:
+                    return float(_at[key]) if _at.get(key) is not None else None
+                except (TypeError, ValueError):
+                    return None
+            res = f("reserve_in_usd") or 0.0
+            total += res
+            tx = (at.get("transactions") or {}).get("h24") or {}
+            buys += int(tx.get("buys") or 0)
+            sells += int(tx.get("sells") or 0)
+            traders += int(tx.get("unique_traders") or 0)
+            created = at.get("pool_created_at")
+            if created and (oldest is None or created < oldest):
+                oldest = created
+            pools.append({"name": at.get("name"), "address": at.get("address"),
+                          "reserve_usd": res,
+                          "volume_24h_usd": (at.get("volume_usd") or {}).get("h24"),
+                          "buys_24h": tx.get("buys"), "sells_24h": tx.get("sells"),
+                          "pool_created_at": created})
+        if not pools:
+            return {}, meta
+        pools.sort(key=lambda x: x["reserve_usd"] or 0, reverse=True)
+        return {"liquidity_usd": round(total, 2), "pools": pools[:5],
+                "pool_count": len(pools), "buys_24h": buys, "sells_24h": sells,
+                "unique_traders_24h": traders, "oldest_pool_created_at": oldest}, meta
+
+    def onchain_top_holders(self, mint):
+        """GET /onchain/networks/solana/tokens/{mint}/top_holders (Analyst).
+
+        Returns (parsed_dict|{}, meta): ranked holders with percentage of
+        supply + USD value + labels when CoinGecko knows them, and the
+        top-10 / top-1 shares computed from those percentages."""
+        path = f"/onchain/networks/solana/tokens/{mint}/top_holders"
+        if self.plan != "analyst":
+            return {}, self._onchain_unavailable(path)[1]
+        data, meta = self.get(path)
+        if not data:
+            return {}, meta
+        at = ((data.get("data") or {}).get("attributes") or {})
+        holders = []
+        for h in at.get("holders") or []:
+            try:
+                pct = float(h["percentage"]) if h.get("percentage") is not None else None
+            except (TypeError, ValueError):
+                pct = None
+            try:
+                val = float(h["value"]) if h.get("value") is not None else None
+            except (TypeError, ValueError):
+                val = None
+            holders.append({"rank": h.get("rank"), "address": h.get("address"),
+                            "label": h.get("label"), "percentage": pct, "value_usd": val})
+        if not holders:
+            return {}, meta
+        pcts = [h["percentage"] for h in holders if h["percentage"] is not None]
+        return {"holders": holders[:10],
+                "top10_share_pct": round(sum(pcts[:10]), 2) if pcts else None,
+                "top1_share_pct": round(pcts[0], 2) if pcts else None,
+                "labeled_top10": sum(1 for h in holders[:10] if h.get("label")),
+                "last_updated_at": at.get("last_updated_at")}, meta
 
     def dex_search_mint(self, query):
         """Resolve a symbol/name to a Solana mint via GeckoTerminal pool

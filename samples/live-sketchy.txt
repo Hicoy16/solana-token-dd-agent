@@ -1,0 +1,55 @@
+================================================================
+  MoonGoat (MGOAT) — Solana Token DD Report
+  Mint: Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump
+================================================================
+
+TRUST SCORE: 50/100
+VERDICT: HIGH RISK — multiple structural red flags; size accordingly or avoid
+
+AGENT SUMMARY: MoonGoat scores 50/100 — high risk. The biggest concern is: token-2022 mint. This is due-diligence information, not a buy or sell recommendation.
+
+-- Market (CoinGecko) --
+  Price: $0.00000427   24h: n/a   7d: n/a   30d: n/a
+  Market cap: n/a (rank #n/a)   24h volume: n/a
+  Liquidity (visible DEX): $3.3K   FDV: $8.5K
+  DEX flow 24h (CoinGecko Analyst pools): 45 buys / 31 sells · 5 unique traders · 1 pools
+  Categories: n/a   Trending: no
+
+-- Why did it move? --
+  - On-chain flow (CoinGecko Analyst pools): 45 buys vs 31 sells in 24h (buy/sell ratio 1.45, 5 unique traders) — buyers are pressing; momentum is demand-led.
+
+-- On-chain (Solana RPC) --
+  Mint authority: RENOUNCED
+  Freeze authority: none
+  Supply: 2000000000.0 (decimals 6)   Token-2022: yes
+  Top-10 holders: n/a% of supply   Top-1: n/a%
+  Token age (approx): 0.0 days
+
+-- Red flags --
+  [MEDIUM] Token-2022 mint (-5)
+      Token-2022 supports extensions (transfer fees, hooks, permanent delegate). Verify which extensions are enabled before trusting it.
+  [MEDIUM] Holder concentration unverified (-7)
+      Neither Solana RPC largest-accounts nor CoinGecko Analyst top-holders returned a holder breakdown for this mint yet (common in a token's first minutes). Concentration — a core rug signal — is unknown, not clean.
+  [HIGH] Brand-new token (~0.0 days old) (-15)
+      Less than a day of history: no track record, highest rug/scam base rate.
+  [MEDIUM] No CoinGecko market cap (-8)
+      CoinGecko has no reliable market-cap figure — the token may be unlisted, illiquid, or too new to price.
+  [HIGH] Extremely thin DEX liquidity ($3.3K) (-15)
+      Under $5K of visible DEX liquidity: even a small sell can crater the price, and the pool can be pulled with minimal capital.
+
+-- Positives --
+  + Mint authority renounced — Supply cannot be inflated by the creator.
+  + No freeze authority — Holders cannot be frozen out of selling by an authority.
+
+-- Agent trace (tool decisions) --
+  1. resolve_identity: input parses as a base58 mint address -> mint=Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump
+  2. fetch_onchain_token: CoinGecko Analyst /onchain/networks/solana/tokens/{mint} answered -> dex_price=$4.26755419e-06, reserve=$None, dex_vol24h=$None
+  3. fetch_market: CoinGecko /coins/{id} returned market data -> price=$4.26755419e-06, mcap=$None
+  4. fetch_liquidity: CoinGecko Analyst /onchain/.../pools: summed pool reserves + 24h flow -> liquidity=$3291.98, pools=1, buys=45, sells=31
+  5. fetch_onchain: parsed SPL mint account -> mint_auth_renounced=True, freeze=False, supply=2000000000.0
+  6. fetch_holders: getTokenLargestAccounts vs total supply -> top10=None%, top1=None%
+  7. fetch_age: oldest mint signature (capped pagination) + ATH-date floor -> age_days≈0.0, complete=True
+  8. synthesize: deterministic fact-bound composer (no LLM configured) -> composer
+
+Sources: {"coingecko_plan": "analyst", "coingecko_key_origin": "credentials-file", "coingecko_trending": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/search/trending"}, "coingecko_coin": {"source": "error", "error": "not found (404)", "url": "https://pro-api.coingecko.com/api/v3/coins/solana/contract/Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump"}, "coingecko_onchain_token": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump"}, "coingecko_onchain_pools": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump/pools"}, "coingecko_onchain_top_holders": {"source": "live", "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Hn2hzu9gUpnmoLgpuJ4vAudmG6isdvTXmdVC5Bm9pump/top_holders"}, "solana_rpc": "https://api.mainnet-beta.solana.com"}
+Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.

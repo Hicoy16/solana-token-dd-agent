@@ -1,0 +1,355 @@
+{
+  "query": "jup",
+  "token": {
+    "name": "Jupiter",
+    "symbol": "jup",
+    "coingecko_id": "jupiter-exchange-solana",
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "categories": [
+      "Decentralized Exchange (DEX)",
+      "Exchange-based Tokens",
+      "Decentralized Finance (DeFi)",
+      "Perpetuals",
+      "Solana Ecosystem",
+      "Launchpad",
+      "GMCI DeFi Index",
+      "Dex Aggregator",
+      "GMCI Index",
+      "Made in USA",
+      "Unichain Ecosystem"
+    ]
+  },
+  "market": {
+    "id": "jupiter-exchange-solana",
+    "name": "Jupiter",
+    "symbol": "jup",
+    "price_usd": 0.203729,
+    "market_cap_usd": 676252173,
+    "fdv_usd": 1397884409,
+    "volume_24h_usd": 33586799,
+    "liquidity_usd": 3118726.43,
+    "rank": 81,
+    "change_1h_pct": 3.36028,
+    "change_24h_pct": 1.47286,
+    "change_7d_pct": -15.5465,
+    "change_30d_pct": -14.79273,
+    "ath_change_pct": -89.81361,
+    "ath_date": "2024-01-31T07:02:47.000Z",
+    "categories": [
+      "Decentralized Exchange (DEX)",
+      "Exchange-based Tokens",
+      "Decentralized Finance (DeFi)",
+      "Perpetuals",
+      "Solana Ecosystem",
+      "Launchpad",
+      "GMCI DeFi Index",
+      "Dex Aggregator",
+      "GMCI Index",
+      "Made in USA",
+      "Unichain Ecosystem"
+    ],
+    "trending": false,
+    "avg_bid_ask_spread_pct": 1.5,
+    "developer": {
+      "stars": null,
+      "forks": null,
+      "subscribers": null,
+      "commit_count_4w": null
+    },
+    "community": {
+      "twitter_followers": null,
+      "telegram_users": null,
+      "reddit_subscribers": null
+    },
+    "homepage": null,
+    "description_en": "\nJupiter is a cryptocurrency exchange platform on the Solana blockchain, offering features such as token swapping, limit orders, dollar-cost averaging, and a bridge for asset transfers to Solana. It provides users with tools to find the best trading prices and includes a beta version for perpetual futures trading. Jupiter finds the best price route for your swap by aggregating all the major liquid",
+    "dex_volume_24h_usd": 2046484.56836527,
+    "onchain_total_reserve_usd": 3261859.2298263614,
+    "dex_pools": [
+      {
+        "name": "JUP / SOL",
+        "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+        "reserve_usd": 1412177.9108,
+        "volume_24h_usd": "565819.20209949",
+        "buys_24h": 302,
+        "sells_24h": 374,
+        "pool_created_at": "2024-03-19T03:11:43Z"
+      },
+      {
+        "name": "JUP / SOL",
+        "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+        "reserve_usd": 430596.0627,
+        "volume_24h_usd": "1002667.64039902",
+        "buys_24h": 4819,
+        "sells_24h": 4969,
+        "pool_created_at": "2026-05-01T00:00:03Z"
+      },
+      {
+        "name": "JUP / JitoSOL",
+        "address": "2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
+        "reserve_usd": 306889.484,
+        "volume_24h_usd": "42938.7037228597",
+        "buys_24h": 230,
+        "sells_24h": 303,
+        "pool_created_at": "2024-03-19T03:11:43Z"
+      },
+      {
+        "name": "JUP / USDC",
+        "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+        "reserve_usd": 181473.6954,
+        "volume_24h_usd": "101215.991939961",
+        "buys_24h": 355,
+        "sells_24h": 267,
+        "pool_created_at": "2024-05-27T22:12:00Z"
+      },
+      {
+        "name": "JUP / SOL",
+        "address": "HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
+        "reserve_usd": 167831.3184,
+        "volume_24h_usd": "42652.4451452939",
+        "buys_24h": 136,
+        "sells_24h": 237,
+        "pool_created_at": "2024-04-24T11:12:00Z"
+      }
+    ],
+    "dex_pool_count": 20,
+    "dex_buys_24h": 16186,
+    "dex_sells_24h": 15872,
+    "dex_unique_traders_24h": 6932,
+    "oldest_pool_created_at": "2024-02-08T02:04:35Z"
+  },
+  "onchain": {
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "rpc": {
+      "source": "live",
+      "endpoint": "https://api.mainnet-beta.solana.com"
+    },
+    "exists": true,
+    "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "is_token_2022": false,
+    "mint_authority": null,
+    "mint_authority_renounced": true,
+    "freeze_authority": null,
+    "freeze_authority_present": false,
+    "supply_raw": 6861485377257155,
+    "decimals": 6,
+    "is_initialized": true,
+    "supply_ui": 6861485377.257155,
+    "top_accounts": [],
+    "cg_top_holders": [
+      {
+        "rank": 1,
+        "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+        "label": null,
+        "percentage": 24.776,
+        "value_usd": 345553477.58
+      },
+      {
+        "rank": 2,
+        "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+        "label": null,
+        "percentage": 24.5238,
+        "value_usd": 342036963.08
+      },
+      {
+        "rank": 3,
+        "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+        "label": null,
+        "percentage": 2.93,
+        "value_usd": 40864457.78
+      },
+      {
+        "rank": 4,
+        "address": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+        "label": null,
+        "percentage": 2.5272,
+        "value_usd": 35247461.03
+      },
+      {
+        "rank": 5,
+        "address": "6DByueU46di4eSLW19Q5dg3oCBGL4knENTtHqVxrWA3P",
+        "label": null,
+        "percentage": 2.3303,
+        "value_usd": 32500394.28
+      },
+      {
+        "rank": 6,
+        "address": "Any5gL74oUQy9Psb3goym9STaYMau4CMrTkryS37T7iz",
+        "label": null,
+        "percentage": 1.8988,
+        "value_usd": 26482196.3
+      },
+      {
+        "rank": 7,
+        "address": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+        "label": null,
+        "percentage": 1.8418,
+        "value_usd": 25688228.64
+      },
+      {
+        "rank": 8,
+        "address": "CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK",
+        "label": null,
+        "percentage": 1.5138,
+        "value_usd": 21113219.27
+      },
+      {
+        "rank": 9,
+        "address": "6wsjaQTidXNqmPDw4st2yMtFmTk7yyBEox5SydFQeJe7",
+        "label": null,
+        "percentage": 1.376,
+        "value_usd": 19191383.18
+      },
+      {
+        "rank": 10,
+        "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+        "label": null,
+        "percentage": 0.9808,
+        "value_usd": 13679852.78
+      }
+    ],
+    "cg_top10_share_pct": 64.7,
+    "cg_top1_share_pct": 24.78,
+    "cg_labeled_top10": 0,
+    "cg_holders_updated_at": "2026-12-09T13:06:21.929Z",
+    "top10_share_pct": 64.7,
+    "top1_share_pct": 24.78,
+    "holders_source": "coingecko-analyst",
+    "first_seen_block_time": 1796820684,
+    "age_days_approx": 1043.3,
+    "age_complete": false,
+    "note": "lower bound: oldest signature found in capped pagination",
+    "age_floor_source": "coingecko_ath_date"
+  },
+  "movement_explanation": [
+    "Price is up 1.5% in 24h (1h: +3.4%, 7d: -15.5%).",
+    "DEX pools account for ~6% of reported 24h volume (onchain pool volume vs CoinGecko total) \u2014 most flow is on centralized exchanges.",
+    "On-chain flow (CoinGecko Analyst pools): 16,186 buys vs 15,872 sells in 24h (buy/sell ratio 1.02, 6,932 unique traders) \u2014 flow is roughly two-sided, no clear pressure.",
+    "Price sits 90% below its all-time high (2024-01-31)."
+  ],
+  "risk": {
+    "trust_score": 78,
+    "verdict": "MODERATE RISK \u2014 usable with eyes open; named flags below matter",
+    "red_flags": [
+      {
+        "severity": "high",
+        "name": "High holder concentration (top 10 hold 64.7%)",
+        "detail": "Top-10 wallets control a majority of supply; coordinated or single-wallet dumps are a real risk.",
+        "deduct": 15
+      },
+      {
+        "severity": "medium",
+        "name": "DEX-visible liquidity is thin vs market cap (0.5%)",
+        "detail": "Only $3.12M sits in visible DEX pools against a $676.25M market cap, but this is a top-200 token whose depth mostly lives on centralized exchanges (not counted here). On-chain exits may still slip; CEX exits are the deeper route.",
+        "deduct": 7
+      }
+    ],
+    "positives": [
+      {
+        "name": "Mint authority renounced",
+        "detail": "Supply cannot be inflated by the creator."
+      },
+      {
+        "name": "No freeze authority",
+        "detail": "Holders cannot be frozen out of selling by an authority."
+      },
+      {
+        "name": "Established on-chain history",
+        "detail": "Mint has existed for ~1043.3 days."
+      },
+      {
+        "name": "Top-200 market-cap rank",
+        "detail": "CoinGecko rank #81 implies broad exchange coverage and scrutiny."
+      }
+    ]
+  },
+  "sources": {
+    "coingecko_plan": "analyst",
+    "coingecko_key_origin": "credentials-file",
+    "coingecko_trending": {
+      "source": "live",
+      "url": "https://pro-api.coingecko.com/api/v3/search/trending"
+    },
+    "coingecko_coin": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/jupiter-exchange-solana?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false"
+    },
+    "coingecko_onchain_token": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+    },
+    "coingecko_onchain_pools": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools"
+    },
+    "coingecko_onchain_top_holders": {
+      "source": "cache",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_holders"
+    },
+    "solana_rpc": "https://api.mainnet-beta.solana.com"
+  },
+  "disclaimer": "Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.",
+  "resolution": {
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "coin_id": "jupiter-exchange-solana",
+    "pinned": true,
+    "method": "pinned-symbol"
+  },
+  "agent_trace": [
+    {
+      "step": 1,
+      "tool": "resolve_identity",
+      "decision": "symbol 'jup' is in the pinned canonical map (spoof-safe)",
+      "outcome": "coingecko_id=jupiter-exchange-solana, mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+    },
+    {
+      "step": 2,
+      "tool": "fetch_onchain_token",
+      "decision": "CoinGecko Analyst /onchain/networks/solana/tokens/{mint} answered",
+      "outcome": "dex_price=$0.2032667515, reserve=$3261859.2298263614, dex_vol24h=$2046484.56836527"
+    },
+    {
+      "step": 3,
+      "tool": "fetch_market",
+      "decision": "CoinGecko /coins/{id} returned market data",
+      "outcome": "price=$0.203729, mcap=$676252173"
+    },
+    {
+      "step": 4,
+      "tool": "fetch_liquidity",
+      "decision": "CoinGecko Analyst /onchain/.../pools: summed pool reserves + 24h flow",
+      "outcome": "liquidity=$3118726.43, pools=20, buys=16186, sells=15872"
+    },
+    {
+      "step": 5,
+      "tool": "fetch_onchain",
+      "decision": "parsed SPL mint account",
+      "outcome": "mint_auth_renounced=True, freeze=False, supply=6861485377.257155"
+    },
+    {
+      "step": 6,
+      "tool": "fetch_holders",
+      "decision": "getTokenLargestAccounts vs total supply",
+      "outcome": "top10=None%, top1=None%"
+    },
+    {
+      "step": 7,
+      "tool": "fetch_top_holders",
+      "decision": "CoinGecko Analyst /onchain/.../top_holders answered",
+      "outcome": "cg_top10=64.7%, cg_top1=24.78%, labeled=0/10"
+    },
+    {
+      "step": 8,
+      "tool": "fetch_age",
+      "decision": "oldest mint signature (capped pagination) + ATH-date floor",
+      "outcome": "age_days\u22481043.3, complete=False"
+    },
+    {
+      "step": 9,
+      "tool": "synthesize",
+      "decision": "deterministic fact-bound composer (no LLM configured)",
+      "outcome": "composer"
+    }
+  ],
+  "narrative": "Jupiter scores 78/100 \u2014 moderate risk. It moved +1.5% in 24h; DEX pools account for ~6% of reported 24h volume (onchain pool volume vs CoinGecko total) \u2014 most flow is on centralized exchanges. The biggest concern is: high holder concentration (top 10 hold 64.7%). This is due-diligence information, not a buy or sell recommendation."
+}
