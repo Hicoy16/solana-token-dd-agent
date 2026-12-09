@@ -1,0 +1,56 @@
+================================================================
+  MoonRocketAI (sample) (MRAI) — Solana Token DD Report
+  Mint: SampleSketchyMint1111111111111111111111111
+================================================================
+
+TRUST SCORE: 0/100
+VERDICT: EXTREME RISK — classic rug/scam structure; avoid unless you can verify the flags away
+
+AGENT SUMMARY: MoonRocketAI (sample) scores 0/100 — extreme risk. It moved +142.0% in 24h; The move is volume-backed: 24h volume is 55% of market cap — real flow, not a thin-book artifact. The biggest concern is: mint authority not renounced. This is due-diligence information, not a buy or sell recommendation.
+
+-- Market (CoinGecko) --
+  Price: $0.00041000   24h: +142.00%   7d: +310.00%   30d: n/a
+  Market cap: $380.0K (rank #n/a)   24h volume: $210.0K
+  Liquidity (visible DEX): $4.2K   FDV: $410.0K
+  Categories: Meme   Trending: YES
+
+-- Why did it move? --
+  - Price is up 142.0% in 24h (1h: +18.0%, 7d: +310.0%).
+  - The move is volume-backed: 24h volume is 55% of market cap — real flow, not a thin-book artifact.
+  - The token is on CoinGecko's trending list — retail attention/search interest is elevated, which often coincides with local tops.
+  - Price sits 12% below its all-time high (2026-12-09).
+
+-- On-chain (Solana RPC) --
+  Mint authority: 7xKzSampleAuthority111111111111111111111111
+  Freeze authority: 7xKzSampleAuthority111111111111111111111111
+  Supply: 1000000000.0 (decimals 6)   Token-2022: yes
+  Top-10 holders: 87.5% of supply   Top-1: 38.0%
+  Token age (approx): 0.4 days
+
+-- Red flags --
+  [HIGH] Mint authority NOT renounced (-25)
+      Authority 7xKzSampleAuthority111111111111111111111111 can mint unlimited new supply and dilute holders.
+  [HIGH] Freeze authority present (-20)
+      Authority 7xKzSampleAuthority111111111111111111111111 can freeze holder token accounts (you may be unable to sell).
+  [MEDIUM] Token-2022 mint (-5)
+      Token-2022 supports extensions (transfer fees, hooks, permanent delegate). Verify which extensions are enabled before trusting it.
+  [CRITICAL] Extreme holder concentration (top 10 hold 87.5%) (-25)
+      A handful of wallets can crash the price by selling. Note: exchange/pool accounts inflate this — check who the top holders are.
+  [HIGH] Single wallet holds 38.0% (-10)
+      One account above 25% can move or kill the market alone (unless it is a known pool/exchange wallet).
+  [HIGH] Brand-new token (~0.4 days old) (-15)
+      Less than a day of history: no track record, highest rug/scam base rate.
+  [HIGH] Thin liquidity vs market cap (1.1%) (-15)
+      Only $4.2K of visible liquidity backs a $380.0K market cap — small sells can crater the price.
+  [LOW] No visible developer activity (-3)
+      CoinGecko shows no GitHub stars/forks — many memecoins have none, but it means no open-source accountability.
+
+-- Positives --
+  + Currently trending on CoinGecko — High search attention right now — attention cuts both ways: liquidity up, exit-scam risk up too.
+
+-- Agent trace (tool decisions) --
+  1. load_fixture: offline mode: bundled snapshot instead of live tools -> sketchy.json
+  2. assess_risk: named-flag engine over fixture facts -> score=0
+
+Sources: {"mode": "offline-fixture", "fixture": "sketchy.json", "note": "Bundled sample data for demo resilience; live mode hits CoinGecko + Solana RPC."}
+Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.

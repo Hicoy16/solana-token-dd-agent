@@ -1,0 +1,42 @@
+================================================================
+  Bonk (BONK) — Solana Token DD Report
+  Mint: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+================================================================
+
+TRUST SCORE: 90/100
+VERDICT: LOW RISK (relative) — structure looks sound; still do your own research
+
+AGENT SUMMARY: Bonk scores 90/100 — low risk (relative). It moved -3.1% in 24h; Price sits 97% below its all-time high (2024-11-19). The biggest concern is: on-chain data unavailable (rpc unreachable). On-chain checks could not run this time, so treat the score as provisional. This is due-diligence information, not a buy or sell recommendation.
+
+-- Market (CoinGecko) --
+  Price: $0.00000188   24h: -3.08%   7d: -12.21%   30d: -30.58%
+  Market cap: $165.66M (rank #159)   24h volume: $16.39M
+  Liquidity (visible DEX): n/a   FDV: $165.66M
+  Categories: BNB Chain Ecosystem, Solana Ecosystem, Polygon Ecosystem, Meme, Arbitrum Ecosystem, Ethereum Ecosystem, Aptos Ecosystem, Dog-Themed, Solana Meme, Neon Ecosystem, GMCI Meme Index, GMCI Index, Made in USA, Unichain Ecosystem, Coinbase 50 Index, 4chan-Themed   Trending: no
+
+-- Why did it move? --
+  - Price is down 3.1% in 24h (1h: +0.0%, 7d: -12.2%).
+  - Price sits 97% below its all-time high (2024-11-19).
+
+-- On-chain (Solana RPC) --
+  RPC unreachable — on-chain checks unavailable this run (not evidence about the token).
+  Supply: None (decimals None)   Token-2022: no
+  Top-10 holders: n/a% of supply   Top-1: n/a%
+  Token age (approx): n/a days
+
+-- Red flags --
+  [MEDIUM] On-chain data unavailable (RPC unreachable) (-10)
+      Solana RPC endpoints did not answer, so mint/freeze authority and holder checks could not run. Re-run when connectivity returns — do not treat this token as verified.
+
+-- Positives --
+  + Top-200 market-cap rank — CoinGecko rank #159 implies broad exchange coverage and scrutiny.
+
+-- Agent trace (tool decisions) --
+  1. resolve_identity: symbol 'bonk' is in the pinned canonical map (spoof-safe) -> coingecko_id=bonk, mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+  2. fetch_market: CoinGecko /coins/{id} returned market data -> price=$1.88e-06, mcap=$165656364
+  3. fetch_liquidity: summed GeckoTerminal pool reserves for the mint -> liquidity=$None, top_pools=0
+  4. fetch_onchain: all Solana RPC endpoints timed out -> on-chain section marked as data gap; dependent tools skipped
+  5. synthesize: deterministic fact-bound composer (no LLM configured) -> composer
+
+Sources: {"coingecko_trending": {"source": "cache", "url": "https://api.coingecko.com/api/v3/search/trending"}, "coingecko_coin": {"source": "cache", "url": "https://api.coingecko.com/api/v3/coins/bonk?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false"}, "geckoterminal_liquidity": {"source": "error", "error": "URLError: <urlopen error timed out>", "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1"}, "solana_rpc": "unreachable"}
+Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.

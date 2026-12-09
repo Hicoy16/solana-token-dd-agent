@@ -1,0 +1,126 @@
+{
+  "query": "bonk",
+  "token": {
+    "name": "Bonk",
+    "symbol": "bonk",
+    "coingecko_id": "bonk",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "categories": [
+      "Meme",
+      "Solana Ecosystem",
+      "Dog-Themed"
+    ]
+  },
+  "market": {
+    "ath_change_pct": -78.0,
+    "ath_date": "2024-11-20T00:00:00.000Z",
+    "avg_bid_ask_spread_pct": 0.08,
+    "categories": [
+      "Meme",
+      "Solana Ecosystem",
+      "Dog-Themed"
+    ],
+    "change_1h_pct": 0.4,
+    "change_24h_pct": 3.2,
+    "change_30d_pct": 12.4,
+    "change_7d_pct": -5.1,
+    "community": {
+      "reddit_subscribers": 15000,
+      "telegram_users": 60000,
+      "twitter_followers": 420000
+    },
+    "description_en": "Bonk is a dog-themed memecoin on Solana.",
+    "developer": {
+      "commit_count_4w": 2,
+      "forks": 40,
+      "stars": 120,
+      "subscribers": 30
+    },
+    "fdv_usd": 1020000000,
+    "homepage": "https://bonkcoin.com",
+    "id": "bonk",
+    "liquidity_usd": 85000000,
+    "market_cap_usd": 980000000,
+    "name": "Bonk",
+    "price_usd": 1.23e-05,
+    "rank": 68,
+    "symbol": "bonk",
+    "trending": false,
+    "volume_24h_usd": 45000000
+  },
+  "onchain": {
+    "age_days_approx": 1070.0,
+    "decimals": 5,
+    "exists": true,
+    "freeze_authority": null,
+    "freeze_authority_present": false,
+    "is_token_2022": false,
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "mint_authority": null,
+    "mint_authority_renounced": true,
+    "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "supply_ui": 88000000000000.0,
+    "top10_share_pct": 32.5,
+    "top1_share_pct": 9.8,
+    "top_accounts": []
+  },
+  "movement_explanation": [
+    "Price is up 3.2% in 24h (1h: +0.4%, 7d: -5.1%).",
+    "Price sits 78% below its all-time high (2024-11-20)."
+  ],
+  "risk": {
+    "trust_score": 93,
+    "verdict": "LOW RISK (relative) \u2014 structure looks sound; still do your own research",
+    "red_flags": [
+      {
+        "severity": "medium",
+        "name": "Moderate holder concentration (top 10 hold 32.5%)",
+        "detail": "Concentration is elevated but not extreme; check whether top holders are pools/exchanges or insiders.",
+        "deduct": 7
+      }
+    ],
+    "positives": [
+      {
+        "name": "Mint authority renounced",
+        "detail": "Supply cannot be inflated by the creator."
+      },
+      {
+        "name": "No freeze authority",
+        "detail": "Holders cannot be frozen out of selling by an authority."
+      },
+      {
+        "name": "Established on-chain history",
+        "detail": "Mint has existed for ~1070.0 days."
+      },
+      {
+        "name": "Healthy liquidity depth",
+        "detail": "Liquidity is 8.7% of market cap."
+      },
+      {
+        "name": "Top-200 market-cap rank",
+        "detail": "CoinGecko rank #68 implies broad exchange coverage and scrutiny."
+      }
+    ]
+  },
+  "sources": {
+    "mode": "offline-fixture",
+    "fixture": "bonk.json",
+    "note": "Bundled sample data for demo resilience; live mode hits CoinGecko + Solana RPC."
+  },
+  "disclaimer": "Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.",
+  "agent_trace": [
+    {
+      "step": 1,
+      "tool": "load_fixture",
+      "decision": "offline mode: bundled snapshot instead of live tools",
+      "outcome": "bonk.json"
+    },
+    {
+      "step": 2,
+      "tool": "assess_risk",
+      "decision": "named-flag engine over fixture facts",
+      "outcome": "score=93"
+    }
+  ],
+  "narrative": "Bonk scores 93/100 \u2014 low risk (relative). It moved +3.2% in 24h; Price sits 78% below its all-time high (2024-11-20). The biggest concern is: moderate holder concentration (top 10 hold 32.5%). This is due-diligence information, not a buy or sell recommendation."
+}

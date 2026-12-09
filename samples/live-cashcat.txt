@@ -1,0 +1,42 @@
+================================================================
+  Cash Cat (CASHCAT) — Solana Token DD Report
+  Mint: None
+================================================================
+
+TRUST SCORE: 85/100
+VERDICT: LOW RISK (relative) — structure looks sound; still do your own research
+
+AGENT SUMMARY: Cash Cat scores 85/100 — low risk (relative). It moved -10.0% in 24h; The token is on CoinGecko's trending list — retail attention/search interest is elevated, which often coincides with local tops. The biggest concern is: on-chain verification missing (no solana mint resolved). This is due-diligence information, not a buy or sell recommendation.
+
+-- Market (CoinGecko) --
+  Price: $0.05   24h: -10.01%   7d: -16.22%   30d: -36.63%
+  Market cap: $45.02M (rank #394)   24h volume: $4.59M
+  Liquidity (visible DEX): n/a   FDV: $45.02M
+  Categories: Meme, Cat-Themed, 4chan-Themed, Robinhood Ecosystem, Robinhood Chain Meme   Trending: YES
+
+-- Why did it move? --
+  - Price is down 10.0% in 24h (1h: +1.3%, 7d: -16.2%).
+  - The token is on CoinGecko's trending list — retail attention/search interest is elevated, which often coincides with local tops.
+  - Price sits 85% below its all-time high (2026-09-03).
+
+-- On-chain (Solana RPC) --
+  No Solana mint resolved — on-chain checks skipped.
+
+-- Red flags --
+  [MEDIUM] On-chain verification missing (no Solana mint resolved) (-12)
+      Market data exists, but no Solana mint could be resolved for this token, so mint/freeze authority and holder checks — the core rug signals — did not run. A Solana DD verdict without on-chain verification is provisional.
+  [LOW] Symbol-based lookup (unpinned resolution) (-3)
+      The token was resolved from a symbol search, not a pasted mint address. Scam tokens copy famous symbols — verify the mint address matches the project's official one.
+
+-- Positives --
+  + Currently trending on CoinGecko — High search attention right now — attention cuts both ways: liquidity up, exit-scam risk up too.
+
+-- Agent trace (tool decisions) --
+  1. resolve_identity: symbol 'cashcat' not pinned; CoinGecko search found 6 candidates, picked best-ranked 'cash-cat' — resolution is UNPINNED, verify the mint -> coingecko_id=cash-cat, candidates=6
+  2. fetch_market: CoinGecko coin record has no Solana platform mint (platforms: robinhood) -> on-chain tools will be skipped; verdict marked provisional
+  3. fetch_market: CoinGecko /coins/{id} returned market data -> price=$0.0456114, mcap=$45015991
+  4. fetch_onchain: no Solana mint resolved; on-chain tools skipped -> market-only report
+  5. synthesize: deterministic fact-bound composer (no LLM configured) -> composer
+
+Sources: {"coingecko_search": {"source": "cache", "url": "https://api.coingecko.com/api/v3/search?query=cashcat"}, "coingecko_trending": {"source": "cache", "url": "https://api.coingecko.com/api/v3/search/trending"}, "coingecko_coin": {"source": "cache", "url": "https://api.coingecko.com/api/v3/coins/cash-cat?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false"}, "solana_rpc": "skipped: no Solana mint resolved"}
+Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.

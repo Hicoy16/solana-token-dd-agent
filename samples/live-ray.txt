@@ -1,0 +1,45 @@
+================================================================
+  Unknown (RAY) — Solana Token DD Report
+  Mint: 4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R
+================================================================
+
+TRUST SCORE: 90/100
+VERDICT: LOW RISK (relative) — structure looks sound; still do your own research
+
+AGENT SUMMARY: This token scores 90/100 — low risk (relative). The biggest concern is: market data unavailable (coingecko unreachable). This is due-diligence information, not a buy or sell recommendation.
+
+-- Market (CoinGecko) --
+  Price: n/a   24h: n/a   7d: n/a   30d: n/a
+  Market cap: n/a (rank #n/a)   24h volume: n/a
+  Liquidity (visible DEX): n/a   FDV: n/a
+  Categories: n/a   Trending: no
+
+-- Why did it move? --
+  - Not enough CoinGecko history to explain recent movement (new or unlisted token).
+
+-- On-chain (Solana RPC) --
+  Mint authority: RENOUNCED
+  Freeze authority: none
+  Supply: 554997243.244531 (decimals 6)   Token-2022: no
+  Top-10 holders: n/a% of supply   Top-1: n/a%
+  Token age (approx): None days
+
+-- Red flags --
+  [MEDIUM] Market data unavailable (CoinGecko unreachable) (-10)
+      CoinGecko did not answer this run, so price/liquidity checks could not run. Re-run with connectivity — this is a data gap, not a token verdict.
+
+-- Positives --
+  + Mint authority renounced — Supply cannot be inflated by the creator.
+  + No freeze authority — Holders cannot be frozen out of selling by an authority.
+
+-- Agent trace (tool decisions) --
+  1. resolve_identity: symbol 'ray' is in the pinned canonical map (spoof-safe) -> coingecko_id=raydium, mint=4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R
+  2. fetch_market: CoinGecko main API returned no price (unreachable or unlisted); falling back to GeckoTerminal onchain market data (CoinGecko product) -> source=error, error=CoinGecko unreachable this run (circuit breaker)
+  3. fetch_liquidity: summed GeckoTerminal pool reserves for the mint -> liquidity=$None, top_pools=0
+  4. fetch_onchain: parsed SPL mint account -> mint_auth_renounced=True, freeze=False, supply=554997243.244531
+  5. fetch_holders: getTokenLargestAccounts vs total supply -> top10=None%, top1=None%
+  6. fetch_age: oldest mint signature (capped pagination) -> age_days≈None
+  7. synthesize: deterministic fact-bound composer (no LLM configured) -> composer
+
+Sources: {"coingecko_trending": {"source": "stale-cache", "error": "URLError: <urlopen error timed out>", "url": "https://api.coingecko.com/api/v3/search/trending"}, "coingecko_coin": {"source": "error", "error": "CoinGecko unreachable this run (circuit breaker)", "url": "https://api.coingecko.com/api/v3/coins/raydium?localization=false&tickers=true&market_data=true&community_data=true&developer_data=true&sparkline=false"}, "geckoterminal_token": {"source": "error", "error": "URLError: <urlopen error timed out>", "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R"}, "geckoterminal_liquidity": {"source": "error", "error": "URLError: <urlopen error timed out>", "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R/pools?page=1"}, "solana_rpc": "https://api.mainnet-beta.solana.com"}
+Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.

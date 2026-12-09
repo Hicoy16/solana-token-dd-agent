@@ -1,0 +1,45 @@
+================================================================
+  Jupiter (JUP) — Solana Token DD Report
+  Mint: JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
+================================================================
+
+TRUST SCORE: 85/100
+VERDICT: LOW RISK (relative) — structure looks sound; still do your own research
+
+AGENT SUMMARY: Jupiter scores 85/100 — low risk (relative). It moved -2.4% in 24h; Short-term bounce inside a longer downtrend (7d up, 30d down) — relief rally pattern, not yet a trend reversal. The biggest concern is: high holder concentration (top 10 hold 52.4%). This is due-diligence information, not a buy or sell recommendation.
+
+-- Market (CoinGecko) --
+  Price: $0.42   24h: -2.40%   7d: +6.80%   30d: -9.30%
+  Market cap: $1.45B (rank #55)   24h volume: $38.00M
+  Liquidity (visible DEX): $120.00M   FDV: $2.90B
+  Categories: Decentralized Exchange (DEX), Solana Ecosystem   Trending: no
+
+-- Why did it move? --
+  - Price is down 2.4% in 24h (1h: -0.2%, 7d: +6.8%).
+  - Short-term bounce inside a longer downtrend (7d up, 30d down) — relief rally pattern, not yet a trend reversal.
+  - Price sits 79% below its all-time high (2024-01-31).
+
+-- On-chain (Solana RPC) --
+  Mint authority: RENOUNCED
+  Freeze authority: none
+  Supply: 6900000000.0 (decimals 6)   Token-2022: no
+  Top-10 holders: 52.4% of supply   Top-1: 18.9%
+  Token age (approx): 680.0 days
+
+-- Red flags --
+  [HIGH] High holder concentration (top 10 hold 52.4%) (-15)
+      Top-10 wallets control a majority of supply; coordinated or single-wallet dumps are a real risk.
+
+-- Positives --
+  + Mint authority renounced — Supply cannot be inflated by the creator.
+  + No freeze authority — Holders cannot be frozen out of selling by an authority.
+  + Established on-chain history — Mint has existed for ~680.0 days.
+  + Healthy liquidity depth — Liquidity is 8.3% of market cap.
+  + Top-200 market-cap rank — CoinGecko rank #55 implies broad exchange coverage and scrutiny.
+
+-- Agent trace (tool decisions) --
+  1. load_fixture: offline mode: bundled snapshot instead of live tools -> jup.json
+  2. assess_risk: named-flag engine over fixture facts -> score=85
+
+Sources: {"mode": "offline-fixture", "fixture": "jup.json", "note": "Bundled sample data for demo resilience; live mode hits CoinGecko + Solana RPC."}
+Due-diligence information only, not financial advice. Verify top holders and liquidity on-chain before any decision.

@@ -1,0 +1,34 @@
+== Separation ==
+   93/100  [good] BONK (established, renounced, deep liq)
+   85/100  [good] JUP (established DEX token)
+    0/100  [bad] Sketchy sample (all rug levers on)
+  separation margin: good_min(85) - bad_max(0) = 85
+
+== Monotonicity (each lever on BONK must not raise the score) ==
+  mint authority on      93 -> 68  (delta -25)
+  freeze authority on    93 -> 73  (delta -20)
+  top10 -> 85%           93 -> 65  (delta -28)
+  age -> 0.2d            93 -> 78  (delta -15)
+  liquidity -> $1k       93 -> 78  (delta -15)
+  token-2022             93 -> 88  (delta -5)
+
+All calibration checks passed.
+
+Weights (max deduction per flag):
+   -60  Mint account not found
+   -25  Mint authority NOT renounced
+   -20  Freeze authority present
+   -25  Extreme holder concentration (top10>=80%)
+   -15  High holder concentration (top10>=50%)
+    -7  Moderate concentration (top10>=30%)
+   -10  Single wallet >=25%
+   -15  Brand-new (<1d)
+    -8  Very new (<7d)
+   -15  Thin liquidity (<2% mcap)
+    -7  Thin liquidity (<8% mcap)
+    -8  No CoinGecko market cap
+   -10  Data unavailable (per source)
+    -6  Very low / abnormal turnover
+    -5  Token-2022
+    -3  No developer activity
+    -3  Unpinned symbol resolution
